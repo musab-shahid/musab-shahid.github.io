@@ -1,0 +1,83 @@
+{
+  "research": [
+    {
+      "slug": "multan-uhi-analysis",
+      "title": "Spatiotemporal Analysis of Urban Heat Island Effect in Multan, Pakistan (2013–2023)",
+      "subtitle": "Using Google Earth Engine, Machine Learning, Landsat 8 C2 L2 Imagery, and Remote Sensing Spectral Indices",
+      "source": "Original FYP report title page",
+      "aliases": [
+        "Multan Urban Heat Island & Surface-Temperature Analysis (2013–2023)",
+        "Multan surface-temperature patterns, 2013-2023",
+        "Multan surface-temperature patterns",
+        "Multan surface-temperature analysis",
+        "Multan urban heat analysis",
+        "Multan Urban Heat Analysis",
+        "Multan Urban Heat",
+        "Multan urban heat",
+        "Multan UHI",
+        "Multan surface-temperature research"
+      ]
+    },
+    {
+      "slug": "multan-era5-monsoon-analysis",
+      "title": "Monsoon Rainfall & Flood-Risk Analysis for Multan",
+      "subtitle": "Using ERA5 Reanalysis Data",
+      "source": "Original project report title page",
+      "aliases": [
+        "Multan Monsoon Rainfall & Temperature Analysis (ERA5, 2016–2025)",
+        "Multan monsoon variability: ERA5, 2016-2025",
+        "Multan monsoon variability",
+        "Multan Monsoon",
+        "Multan monsoon",
+        "ERA5 Monsoon Analysis",
+        "Multan ERA5 Monsoon Analysis"
+      ]
+    },
+    {
+      "slug": "south-punjab-drought-analysis",
+      "title": "Drought Event Analysis in South Punjab, Pakistan",
+      "subtitle": "Multi-Sensor Remote Sensing of Precipitation, Soil Moisture, Vegetation and Thermal Cascades, and Exploratory Implications for Wheat Yield",
+      "source": "Original September 2026 report title page",
+      "aliases": [
+        "Drought Event Analysis in South Punjab, Pakistan (2001–2025)",
+        "South Punjab drought events",
+        "South Punjab Drought Analysis",
+        "South Punjab Drought",
+        "South Punjab drought"
+      ]
+    },
+    {
+      "slug": "multan-environmental-heat-screening",
+      "title": "Spatiotemporal Urban Heat Vulnerability Assessment — Multan, Pakistan (2003–2023)",
+      "subtitle": "Exploratory environmental screening using Google Earth Engine, Colab and machine learning",
+      "source": "Original draft title, explicitly selected by Musab Shahid on 8 November 2026",
+      "aliases": [
+        "Multan Environmental Heat Screening",
+        "Multan environmental heat screening",
+        "Multan Heat Screening",
+        "Multan heat screening",
+        "Multan Environmental Heat",
+        "Multan Heat Vulnerability"
+      ]
+    }
+  ],
+  "software": [
+    {
+      "slug": "my-study",
+      "title": "My Study"
+    },
+    {
+      "slug": "examprep-hub",
+      "title": "ExamPrep Hub"
+    },
+    {
+      "slug": "multan-hotspot-dashboard",
+      "title": "Multan Residue-Burning Hotspot Dashboard"
+    },
+    {
+      "slug": "research-intelligence-engine",
+      "title": "Research Intelligence Engine (RIE)"
+    }
+  ],
+  "policy": "Use the exact main title as project identity. Subtitles and document types (report, brief, notebook) are separate. Repository slugs, data paths and historical archive filenames remain stable. Titles do not expand the scientific claims."
+}
