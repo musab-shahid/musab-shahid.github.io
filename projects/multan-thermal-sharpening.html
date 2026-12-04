@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Eight dates in Multan show when random forest improves on bicubic thermal sharpening and what a 10 m Landsat estimate can support.">
+  <title>Sharpening Landsat surface temperature in Multan | Musab Shahid</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header><a class="brand" href="../index.html">MS<span>Musab Shahid</span></a>
+<nav aria-label="Project navigation"><a href="../index.html#research">Research</a><a href="../index.html#reports">Reports</a><a href="../materials.html">Materials</a></nav></header>
+<main class="case-main thermal-study" id="main">
+  <h1>Sharpening Landsat surface temperature in Multan</h1>
+  <p class="case-context">Musab Shahid · Independent research · Eight clear-sky dates in 2022</p>
+  <p class="case-lead">My <a href="multan-uhi-analysis.html">undergraduate study</a> used Landsat to map heat around my home city. When neighbouring fields look different in an optical image, can we also recover their temperature difference? I tested that question at a scale where Landsat could supply an answer.</p>
+  <p><a class="button" href="../downloads/Multan_thermal_sharpening.pdf">Read the full report ↗</a> <a href="https://github.com/musab-shahid/multan-thermal-sharpening">Explore the code and data ↗</a></p>
+  <section class="case-section">
+    <h2>A temperature the satellite could check</h2>
+    <p>Landsat senses heat at about 100 m. I averaged its 30 m product onto a 90 m reference grid, hid that detail by averaging again, and asked three methods to recover it. I implemented the vegetation-based TsHARP method in Python and compared its predictions with bicubic interpolation and a random forest using Sentinel-2 predictors.</p>
+    <p>I held out 5.67 km blocks with a 22.14 km buffer, tuned the forest on training blocks and compared all methods at the same test cells. Each of the eight dates contributed equally. <a href="https://github.com/musab-shahid/multan-thermal-sharpening/blob/main/design/validation.md">Read the comparison rule ↗</a></p>
+  </section>
+  <section class="case-section">
+    <h2>The best method changed with scale</h2>
+    <p>From 270 m to 90 m, bicubic interpolation won on every date. Across the full test area its average error was 1.030 K, against 1.260 K for random forest and 1.428 K for TsHARP. The paired 95% interval for bicubic’s advantage over the forest was 0.166–0.298 K.</p>
+    <figure class="case-figure"><a href="../assets/thermal-scale-transfer.png"><img alt="On each of the eight dates, bicubic has lower temperature error at 270 m input and forest has lower error at 810 m input." width="1248" height="736" loading="lazy" src="../assets/thermal-scale-transfer.png"></a><figcaption>Each row follows the same 90 m reference cells on one date. At 810 m input the forest performed best on every date, even though all three methods incurred more error.</figcaption></figure>
+  </section>
+  <section class="case-section">
+    <h2>What can a 10 m map show?</h2>
+    <figure class="case-figure"><a href="../assets/thermal-may-multan.png"><img alt="May 2022 surface temperature around Multan, beside the observed 90 m and estimated 10 m grids for the same central window." width="1920" height="656" loading="lazy" src="../assets/thermal-may-multan.png"></a><figcaption>10 May 2022. The two insets share a temperature scale. Open the figure to inspect the Landsat footprint and Sentinel-2-guided detail.</figcaption></figure>
+    <p>I fitted the forest at 270 m and applied it to 10 m predictors. I then adjusted the estimates so each group of 81 cells averaged to its observed 90 m temperature. Across 1,960.61 km², every complete footprint agreed within 0.000013 K after export. The model supplied the finer pattern. Its accuracy at 10 m remains unknown.</p>
+  </section>
+  <section class="case-section"><h2>Reproduce the result</h2>
+    <p>The repository includes a Python environment, synthetic raster tests, held-out scores and two small georeferenced rasters. The offline checks reproduce both confidence intervals and the map sample’s agreement with Landsat. AI assistance supported the code, analysis, figures and writing.</p>
+    <div class="project-links"><a href="https://github.com/musab-shahid/multan-thermal-sharpening#reproduce-the-results-offline">Run the offline checks ↗</a><a href="https://github.com/musab-shahid/multan-thermal-sharpening/tree/main/demonstration/2022-05-10">Get the paired raster samples ↗</a></div>
+  </section>
+  <nav aria-label="Other projects" class="case-next"><a href="multan-uhi-analysis.html">← Undergraduate heat study</a><a href="multan-era5-monsoon-analysis.html">Multan monsoon study →</a></nav>
+</main>
+<footer><span>Musab Shahid · Earth observation and environmental data</span><a href="../index.html">Portfolio home</a></footer>
+</body>
+</html>

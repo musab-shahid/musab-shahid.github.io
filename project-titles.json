@@ -19,6 +19,12 @@
       ]
     },
     {
+      "slug": "multan-thermal-sharpening",
+      "title": "Sharpening Landsat surface temperature in Multan",
+      "source": "Independent research report title page",
+      "aliases": []
+    },
+    {
       "slug": "multan-era5-monsoon-analysis",
       "title": "Monsoon Rainfall & Flood-Risk Analysis for Multan",
       "subtitle": "Using ERA5 Reanalysis Data",
