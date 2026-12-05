@@ -140,3 +140,38 @@ header nav a {
   }
 }
 .thermal-study .case-figure img{height:auto}
+
+
+/* Portfolio refinement: preserve the editorial palette and scientific figures. */
+.hero { min-height: 0; align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); }
+.hero h1 { font-size: clamp(2.65rem, 6.1vw, 6rem); overflow-wrap: anywhere; }
+.hero-map-image { transform: none; }
+.hero-map { min-height: 580px; }
+.intro, .section-heading > p, .research-grid p, .tool-grid p, .about p, .contact p { font-size: 1rem; }
+.project-links, .report-list a, .archive-note, .text-link { font-size: .875rem; }
+.project-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.research-grid .featured-research { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: 2rem 0; border-top: 3px solid var(--ink); }
+.featured-research .card-image { height: clamp(220px, 30vw, 390px); margin: 0; }
+.featured-research h3 { font-size: clamp(2rem, 3.4vw, 3.25rem); }
+.research-grid .tags { margin: 1rem 0 .5rem; }
+.tags span { font-size: .75rem; }
+.contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: 8%; padding: 4.5rem 5%; border-top: 1px solid var(--line); }
+.contact p { max-width: 42rem; color: var(--muted); }
+.contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.breadcrumbs { justify-content: flex-start; align-items: center; font-size: .875rem; gap: .65rem; margin-bottom: 2rem; }
+.breadcrumbs a { text-decoration: underline; }
+.materials-table th[scope="row"] { font-weight: 600; }
+.materials-table a { white-space: normal; }
+header nav a[aria-current="page"] { text-decoration: underline; }
+@media (min-width: 100rem) {
+  header, .hero, .research, .atlas, .about, .contact, footer { padding-inline: max(5%, calc((100% - 1440px) / 2)); }
+}
+@media (max-width: 53.125rem) {
+  .hero-map { min-height: clamp(340px, 70vw, 520px); }
+  .contact { grid-template-columns: 1fr; gap: 1.5rem; padding: 3.5rem 6%; }
+}
+@media (max-width: 43.75rem) {
+  .research-grid .featured-research { grid-template-columns: 1fr; }
+  .featured-research .card-image { height: 220px; }
+  .hero-meta { margin-top: 1.5rem; }
+}

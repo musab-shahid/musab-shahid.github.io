@@ -14,6 +14,7 @@ function fitNavigation() {
   toggleNavigation(!compactNavigation.matches);
 }
 
+if (menu && menuToggle) {
 menuToggle.addEventListener('click', () => toggleNavigation(menu.hidden));
 menu.addEventListener('click', event => {
   if (compactNavigation.matches && event.target.closest('a')) {
@@ -28,6 +29,7 @@ menu.parentElement.addEventListener('keydown', event => {
 });
 compactNavigation.addEventListener('change', fitNavigation);
 fitNavigation();
+}
 
 const colors = { Lower: '#287c70', Middle: '#e3c568', Higher: '#ae4147' };
 const atlas = document.getElementById('atlas');
@@ -124,6 +126,7 @@ async function loadAtlas() {
   }
 }
 
+if (atlas && atlasMap && year && area && inspection) {
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) {
@@ -134,4 +137,6 @@ if ('IntersectionObserver' in window) {
   observer.observe(atlas);
 } else {
   loadAtlas();
+}
+
 }

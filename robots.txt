@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://musab-shahid.github.io/sitemap.xml
