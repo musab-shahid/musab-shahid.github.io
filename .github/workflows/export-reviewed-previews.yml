@@ -46,3 +46,35 @@ jobs:
                   print("PREVIEW_DATA "+encoded[n:n+1000])
               print("PREVIEW_END")
           PY
+
+  homepage-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.1.0
+      - name: Optimize the actual flagship research figure
+        run: |
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import base64, hashlib, io
+          source=Path("assets/thermal-may-multan.png")
+          with Image.open(source) as im:
+              im.thumbnail((1280,600))
+              width,height=im.size
+              out=io.BytesIO()
+              im.convert("RGB").save(out,format="WEBP",quality=91,method=6)
+              raw=out.getvalue()
+          assert len(raw)<source.stat().st_size
+          print(f"FIGURE_SIZE {source.stat().st_size} {len(raw)} {width} {height}")
+          print(f"FIGURE_BEGIN {hashlib.sha256(raw).hexdigest()} {len(raw)}")
+          encoded=base64.b64encode(raw).decode("ascii")
+          for n in range(0,len(encoded),1000):
+              print("FIGURE_DATA "+encoded[n:n+1000])
+          print("FIGURE_END")
+          PY

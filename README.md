@@ -45,3 +45,5 @@ The homepage is a five-section introduction. Legacy `#atlas`, `#methods`, and `#
 ## Shared layout maintenance
 
 Edit `templates/header.txt` and `templates/footer.txt`, then run `python scripts/sync_layout.py` to regenerate the common sections of the checked-in static pages. `python scripts/sync_layout.py --check` detects drift. The site still deploys as static HTML with no browser-side template loading. The 404 page is deliberately excluded. Homepage smoke tests report actual browser geometry, local resource bytes and screenshot height; these are local laboratory observations, not production network or Lighthouse measurements.
+
+Palette checks verify the selected body, muted, accent-text and primary-button colour pairs against the 4.5:1 ordinary-text threshold. This is not complete WCAG conformance. The original teal remains the lower-class map swatch.

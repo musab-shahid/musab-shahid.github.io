@@ -117,6 +117,22 @@ for project in catalogue["projects"]:
         if not urlsplit(item["url"]).scheme:
             require((ROOT / item["url"]).is_file(), f"Missing catalogue resource {item['url']}")
 
+# Focused WCAG 2.x text-contrast checks, not a whole-site accessibility audit.
+import re
+css = (ROOT / "style.css").read_text(encoding="utf-8")
+tokens = dict(re.findall(r"--([a-z-]+)\s*:\s*(#[0-9a-fA-F]{6})\b", css))
+def luminance(hexcolor):
+    srgb = [int(hexcolor[i:i+2], 16)/255 for i in (1,3,5)]
+    lin = [v/12.92 if v<=0.04045 else ((v+0.055)/1.055)**2.4 for v in srgb]
+    return sum(w*v for w,v in zip((0.2126,0.7152,0.0722), lin))
+def contrast(a,b):
+    l1,l2=sorted((luminance(a),luminance(b)))
+    return (l2+0.05)/(l1+0.05)
+for fg,bg in [(tokens["ink"],tokens["paper"]),(tokens["muted"],tokens["paper"]),(tokens["muted"],"#e8ebe2"),(tokens["teal-text"],tokens["paper"]),(tokens["teal-text"],"#e8ebe2"),("#ffffff",tokens["ink"])]:
+    result=contrast(fg,bg)
+    require(result >= 4.5, f"Text contrast {fg} on {bg}: {result:.2f}:1")
+    print(f"Palette contrast {fg} on {bg}: {result:.2f}:1")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)
