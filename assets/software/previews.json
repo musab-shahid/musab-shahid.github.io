@@ -1,0 +1,48 @@
+{
+  "sourceRun": 47506871430,
+  "exportRun": 47507177676,
+  "session": "Fresh signed-out local browser, captured at pinned public source revisions. Resized WebP derivatives of reviewed screenshots; not production deployment evidence.",
+  "sources": {
+    "my-study": "e050c9aeb420a8c6577ef200ab01636b94c5281f",
+    "examprep-hub": "5fa180e72598d197515fbc5a6e13718df33eaa1a",
+    "multan-hotspot-dashboard": "f08487942542fc90ccb1d9a5cd1a35460f2f8ee7"
+  },
+  "files": [
+    {
+      "file": "examprep-hub-desktop.webp",
+      "bytes": 38080,
+      "sha256": "b18994538000171cf7a37057151ac2dc7a14a5512276eaad7ef7320ecea935a6",
+      "blob": "750b5fdccbe31cacb562f235e768384f691f5205"
+    },
+    {
+      "file": "examprep-hub-mobile.webp",
+      "bytes": 24280,
+      "sha256": "057efe6c3ad26085ba82bb209791bac98e1f000c77f4a4cd032811232dacf913",
+      "blob": "0d79559ebdb4909905628cba803f4d572d2eb938"
+    },
+    {
+      "file": "my-study-desktop.webp",
+      "bytes": 40128,
+      "sha256": "93af07b84d1cb28edf06e411ce0e33e37a88a75a61e114dd4460ca3183628ce0",
+      "blob": "306f161d8a239293bcc1c3e35a137ae9fbda9b19"
+    },
+    {
+      "file": "my-study-mobile.webp",
+      "bytes": 27282,
+      "sha256": "97b522aaf4d9f3575d1bdde75ba6ff25bfae7980d76711f2e6cd7be98d1ab100",
+      "blob": "dbe62bd43dccd747f54846a0b09200d450bdda03"
+    },
+    {
+      "file": "multan-hotspot-dashboard-desktop.webp",
+      "bytes": 162402,
+      "sha256": "c55dc9091cf1ff60e225e566e08509ed55613d82f09a47344251d2aedf2c180d",
+      "blob": "5cd7c6114fc23cb8ee53de70271752301db8a612"
+    },
+    {
+      "file": "multan-hotspot-dashboard-mobile.webp",
+      "bytes": 73682,
+      "sha256": "ba4e3d8b66cbd1015d56633cc6ff0d66f36e6edf7a0f8a05d921df3154177f68",
+      "blob": "c725021263a669e8fbdba2ca2e3eb656d3d8247c"
+    }
+  ]
+}

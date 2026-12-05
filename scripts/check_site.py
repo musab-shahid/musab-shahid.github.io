@@ -100,6 +100,23 @@ if len(coarse) == 441 and len(fine) == 35721:
     require(maximum < 0.00002, "Thermal parent-mean discrepancy")
     require(abs(maximum - sample["sample"]["maxMeanDifferenceK"]) < 1e-10, "Sample diagnostics mismatch")
 
+# Verify reviewed screenshot derivatives and catalogue invariants.
+import hashlib
+preview_dir = ROOT / "assets/software"
+manifest = json.loads((preview_dir / "previews.json").read_text(encoding="utf-8"))
+require(len(manifest["files"]) == 6, "Expected six application previews")
+for item in manifest["files"]:
+    raw = (preview_dir / item["file"]).read_bytes()
+    require(len(raw) == item["bytes"] and hashlib.sha256(raw).hexdigest() == item["sha256"], f"Screenshot mismatch: {item['file']}")
+catalogue = json.loads((ROOT / "assets/research-catalogue.json").read_text(encoding="utf-8"))
+require(len(catalogue["projects"]) == 5, "Expected five catalogue studies")
+require(sum(len(p["resources"]) for p in catalogue["projects"]) == 27, "Expected 27 catalogue resources")
+for project in catalogue["projects"]:
+    require(len(project["sourceCommit"]) == 40, "Missing source snapshot")
+    for item in project["resources"]:
+        if not urlsplit(item["url"]).scheme:
+            require((ROOT / item["url"]).is_file(), f"Missing catalogue resource {item['url']}")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)
