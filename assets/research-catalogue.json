@@ -30,11 +30,11 @@
           "version": "Source 52a7bf7"
         },
         {
-          "title": "Citation",
+          "title": "Cite the archived project",
           "kind": "citation",
-          "format": "Citation File Format",
-          "url": "https://github.com/musab-shahid/multan-thermal-sharpening/blob/52a7bf74959b518b4abc80508b9efcfb59e1b608/CITATION.cff",
-          "version": "Source 52a7bf7"
+          "format": "Zenodo DOI",
+          "url": "https://doi.org/10.5281/zenodo.24854233",
+          "version": "v1.0.0"
         },
         {
           "title": "Interactive lab",
