@@ -27,7 +27,7 @@ def visit(page, path):
 
 try:
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=os.environ.get("PORTFOLIO_CHROME") or None)
         for label, viewport in [("desktop", {"width":1280,"height":900}), ("mobile", {"width":390,"height":844})]:
             context = browser.new_context(viewport=viewport, accept_downloads=True, reduced_motion="reduce")
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())

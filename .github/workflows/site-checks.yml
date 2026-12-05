@@ -30,7 +30,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install playwright==1.51.0
-      - run: python -m playwright install --with-deps chromium
+      - name: Use installed Chrome or install Chromium
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "PORTFOLIO_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v chromium >/dev/null; then
+            echo "PORTFOLIO_CHROME=$(command -v chromium)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install chromium
+          fi
       - run: python scripts/browser_smoke.py
       - uses: actions/upload-artifact@v4
         if: always()
