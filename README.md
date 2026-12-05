@@ -29,3 +29,9 @@ Test desktop and mobile navigation, area selection, year/layer changes, CSV down
 - The hotspot SVG is a coordinate plot of stored observations, not a screenshot or live fire map.
 - Use actual screenshots only when captured and checked; distinguish planned functionality, configured tests and verified outcomes.
 - Publish only privacy-safe contact and CV information.
+
+## Browser smoke tests
+
+Run `pip install playwright==1.51.0`, `python -m playwright install chromium`, then `python scripts/browser_smoke.py`. The browser suite starts a local server, blocks external network requests, checks all HTML pages at desktop and mobile viewport sizes, and exercises navigation, atlas selection and export, thermal controls, library filters and a missing-data fallback. The workflow uploads real portfolio-page previews. These checks are not a full accessibility or performance certification; external links and live application deployments still require separate verification.
+
+The homepage atlas now uses the compact `assets/atlas-observations.json` dataset shared with the full atlas. The original `assets/maps.json` remains the integrity reference. Keep the static header/footer consistent across pages; the 404 page is intentionally minimal.

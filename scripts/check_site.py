@@ -49,6 +49,8 @@ for path in sorted(ROOT.rglob("*.html")):
     pages[path.resolve()] = page
     require(bool(page.title.strip()), f"{path}: missing title")
     require("main" in page.ids, f"{path}: missing main target")
+    if path.name != "404.html":
+        require("main-navigation" in page.ids, f"{path}: missing shared navigation")
 for path, page in pages.items():
     for link in page.links:
         parsed = urlsplit(link)
@@ -62,7 +64,7 @@ for path, page in pages.items():
         if parsed.fragment and dest in pages:
             require(unquote(parsed.fragment) in pages[dest].ids, f"{path}: missing anchor {link}")
 titles = json.loads((ROOT / "project-titles.json").read_text())
-for item in titles["research"]:
+for item in titles["research"] + titles["software"]:
     page = pages.get((ROOT / "projects" / (item["slug"] + ".html")).resolve())
     require(page is not None and item["title"] in page.title, f"Formal title changed: {item['slug']}")
 

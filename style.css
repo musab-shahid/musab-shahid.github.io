@@ -282,3 +282,11 @@ header nav .nav-cv{border:1px solid var(--ink);padding:0 .8rem;font-weight:600}
 .site-footer nav{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.2rem;font-size:.85rem}
 .site-footer nav a{min-height:44px;display:flex;align-items:center}
 @media(max-width:700px){.site-footer{grid-template-columns:1fr 1fr;gap:1.25rem}.site-footer>div{grid-column:1/-1}.profile-timeline article{grid-template-columns:1fr;gap:.4rem}}
+
+/* Phase 6: readable secondary text and keyboard focus. */
+:root{--muted:#52665a}
+.atlas-comparison path:focus-visible{stroke:#193b35;stroke-width:4;filter:drop-shadow(0 0 2px #fff)}
+.table-scroll:focus-visible{outline-offset:2px}
+.case-main .metric-grid strong{overflow-wrap:anywhere}
+header nav{min-width:0}
+@media(max-width:400px){.site-footer{gap:.75rem}.site-footer nav a{overflow-wrap:anywhere}.lab-inspector{padding:.85rem}.inspection-values>div{flex-wrap:wrap}.inspection-values dd{text-align:left}.lab-map-labels{flex-wrap:wrap}}

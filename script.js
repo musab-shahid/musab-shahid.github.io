@@ -40,67 +40,45 @@ const inspection = document.getElementById('inspection');
 
 async function loadAtlas() {
   try {
-    const response = await fetch('assets/maps.json');
+    const response = await fetch('assets/atlas-observations.json');
     if (!response.ok) throw new Error('Map data unavailable');
     const data = await response.json();
-
-    // Each area's geometry is identical in all five benchmark years.
-    const areas = data[year.value];
-    const nameCounts = new Map();
-    const occurrences = new Map();
-    for (const row of areas) {
-      nameCounts.set(row.name, (nameCounts.get(row.name) ?? 0) + 1);
+    const records = data.records.slice().sort((a, b) => a.label.localeCompare(b.label));
+    if (records.length !== 88 || new Set(records.map(r => r.id)).size !== 88) {
+      throw new Error('Unexpected atlas data');
     }
-    const labels = new Map(areas.map(row => {
-      const occurrence = (occurrences.get(row.name) ?? 0) + 1;
-      occurrences.set(row.name, occurrence);
-      const label = nameCounts.get(row.name) > 1
-        ? row.name + ' (area ' + occurrence + ')'
-        : row.name;
-      return [row.path, label];
-    }));
     const paths = new Map();
-    const records = new Map(Object.entries(data).map(([key, rows]) => [
-      key, new Map(rows.map(row => [row.path, row]))
-    ]));
-    const ids = [...labels.keys()].sort((left, right) =>
-      labels.get(left).localeCompare(labels.get(right))
-    );
-
-    for (const [index, geometry] of ids.entries()) {
-      const label = labels.get(geometry);
-      area.add(new Option(label, String(index)));
-
+    const lookup = new Map(records.map(record => [record.id, record]));
+    for (const record of records) {
+      area.add(new Option(record.label, record.id));
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-      path.setAttribute('d', geometry);
+      path.setAttribute('d', record.path);
       path.setAttribute('fill-rule', 'evenodd');
       path.append(title);
       path.addEventListener('click', () => {
-        area.value = String(index);
+        area.value = record.id;
         inspectArea();
       });
-      paths.set(geometry, { path, title });
+      paths.set(record.id, { path, title });
       atlasMap.append(path);
     }
 
     let selectedPath;
     function inspectArea() {
       selectedPath?.classList.remove('selected-area');
-      if (!area.value) {
+      const record = lookup.get(area.value);
+      if (!record) {
         selectedPath = undefined;
         inspection.textContent = 'Choose an area from the list or select it on the map.';
         return;
       }
-
-      const geometry = ids[Number(area.value)];
-      const row = records.get(year.value).get(geometry);
-      selectedPath = paths.get(geometry).path;
+      const row = record.observations[year.value];
+      selectedPath = paths.get(record.id).path;
       selectedPath.classList.add('selected-area');
       atlasMap.append(selectedPath);
-
       const label = document.createElement('strong');
-      label.textContent = labels.get(geometry);
+      label.textContent = record.label;
       inspection.replaceChildren(label, document.createTextNode(
         year.value + ' · ' + row.category + ' relative score · Surface temperature ' +
         row.lst.toFixed(1) + ' °C · Score ' + row.score.toFixed(3)
@@ -108,10 +86,10 @@ async function loadAtlas() {
     }
 
     function drawYear() {
-      for (const [geometry, { path, title }] of paths) {
-        const row = records.get(year.value).get(geometry);
+      for (const [id, { path, title }] of paths) {
+        const record = lookup.get(id), row = record.observations[year.value];
         path.setAttribute('fill', colors[row.category]);
-        title.textContent = labels.get(geometry) + ' · ' + row.category;
+        title.textContent = record.label + ' · ' + row.category;
       }
       inspectArea();
     }
