@@ -133,6 +133,11 @@ for fg,bg in [(tokens["ink"],tokens["paper"]),(tokens["muted"],tokens["paper"]),
     require(result >= 4.5, f"Text contrast {fg} on {bg}: {result:.2f}:1")
     print(f"Palette contrast {fg} on {bg}: {result:.2f}:1")
 
+# The homepage uses a verified smaller derivative; retain the original scientific figure.
+preview=(ROOT / "assets/thermal-hero-preview.webp").read_bytes()
+require(len(preview)==109380 and hashlib.sha256(preview).hexdigest()=="2552e8f92f2efffd24d35e0abb9e4fedbf0bbb65e23ea3d6bb6e011abccd2ac2", "Homepage figure preview changed; regenerate and update its provenance")
+require(len(preview) < (ROOT / "assets/thermal-may-multan.png").stat().st_size, "Homepage preview should be smaller than source")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)
