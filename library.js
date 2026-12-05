@@ -1,0 +1,6 @@
+'use strict';
+(() => {
+const $=id=>document.getElementById(id),search=$('library-search'),category=$('library-category'),kind=$('library-kind'),cards=[...document.querySelectorAll('.library-card')];
+function refresh(){const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let studies=0,resources=0;for(const card of cards){const links=[...card.querySelectorAll('[data-kind]')],context=card.querySelector('h2').textContent+' '+card.querySelector('p.case-context').textContent+' '+card.querySelector('h2 + p').textContent,catOK=category.value==='all'||card.dataset.category===category.value;let n=0;for(const link of links){const matches=catOK&&(kind.value==='all'||link.dataset.kind===kind.value)&&terms.every(t=>(context+' '+link.textContent).toLowerCase().includes(t));link.hidden=!matches;if(matches)n++}card.hidden=!n;if(n){studies++;resources+=n}}$('library-status').textContent=studies+' '+(studies===1?'study':'studies')+' · '+resources+' matching resources';$('library-empty').hidden=studies!==0}
+[search,category,kind].forEach(e=>e.addEventListener(e===search?'input':'change',refresh));$('library-reset').addEventListener('click',()=>{search.value='';category.value='all';kind.value='all';refresh()});$('library-controls').disabled=false;refresh();
+})();

@@ -225,3 +225,33 @@ header nav a[aria-current="page"] { text-decoration: underline; }
 .inspection-values > div { display:flex; justify-content:space-between; align-items:baseline; gap:.75rem; padding:.65rem 0; border-bottom:1px solid var(--line); font-size:.875rem; }
 .inspection-values dd { margin:0; text-align:right; font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 @media(max-width:700px) { .capability-grid,.explore-grid,.lab-layout { grid-template-columns:1fr; } .metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .result-row { grid-template-columns: minmax(6rem,1fr) minmax(2rem,1fr) auto; gap:.4rem; } }
+
+/* Phase 3: comparable maps, resource discovery and research detail. */
+[hidden]{display:none!important}
+.atlas-page{max-width:1360px}
+.atlas-full-controls,.library-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;border:1px solid var(--line);padding:1.25rem;margin:1.5rem 0}
+.atlas-full-controls label,.library-controls label{display:flex;flex-direction:column;gap:.4rem;font-size:.875rem;font-weight:600;min-width:0}
+.atlas-full-controls input,.atlas-full-controls select,.atlas-full-controls button,.library-controls input,.library-controls select,.library-controls button,.atlas-page button{min-height:44px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid #81978a;padding:.5rem .7rem;max-width:100%}
+.atlas-full-controls button,.library-controls button{align-self:end;cursor:pointer}
+.atlas-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.atlas-comparison figure{margin:0;background:#e8ebe2;border:1px solid var(--line);padding:.75rem}
+.atlas-comparison figcaption{font-weight:600;color:var(--ink);margin-bottom:.5rem}
+.atlas-comparison svg{width:100%;display:block;max-height:600px}
+.atlas-comparison path{stroke:#f4f1e9;stroke-width:.65;cursor:pointer}
+.atlas-comparison path:hover,.atlas-comparison path:focus,.atlas-comparison path.selected-area{stroke:#193b35;stroke-width:3;paint-order:stroke fill;outline:none}
+.atlas-full-legend{margin:1rem 0;display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.atlas-full-legend span{font-size:.85rem}.atlas-full-legend i{display:inline-block;width:14px;height:14px;margin-right:6px}
+.atlas-full-legend:has(.atlas-gradient){display:block;max-width:480px}
+.atlas-gradient{height:15px}
+.atlas-profile{max-width:680px;margin:1.5rem 0}.atlas-profile svg{width:100%;display:block}
+.library-cards{display:grid;gap:1.5rem}
+.library-card{border-top:1px solid var(--line);padding:1.5rem 0}
+.library-card h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:.5rem 0;overflow-wrap:anywhere}
+.library-card h2 a{text-decoration:none}.library-card h2 a:hover{text-decoration:underline}
+.library-resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:1rem 0}
+.library-resources a{display:flex;flex-direction:column;min-height:58px;border:1px solid var(--line);padding:.65rem .85rem;text-decoration:none;overflow-wrap:anywhere}
+.library-resources a:hover{background:#e8ebe2}.library-resources small{color:var(--muted);font-size:.75rem}
+.library-index{margin:2.5rem 0}
+.case-figure a{display:block}.case-figure a:focus-visible{outline-offset:3px}
+@media(max-width:700px){.atlas-full-controls,.library-controls{grid-template-columns:1fr 1fr}.atlas-comparison,.library-resources{grid-template-columns:1fr}.atlas-comparison svg{max-height:460px}}
+@media(max-width:400px){.atlas-full-controls,.library-controls{grid-template-columns:1fr}}
