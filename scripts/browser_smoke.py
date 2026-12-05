@@ -24,6 +24,8 @@ def visit(page, path):
     expect(page.locator("main")).to_be_visible()
     assert page.locator("h1").count() == 1, f"Expected one H1: {path}"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 4"), f"Horizontal page overflow: {path}, {page.viewport_size}"
+    page.evaluate("""async () => {for (const img of document.images) img.loading = 'eager'; await Promise.all([...document.images].map(i=>i.decode()));}""")
+    assert page.evaluate("[...document.images].every(i=>i.complete && i.naturalWidth>0)"), f"Missing image: {path}"
 
 try:
     with sync_playwright() as p:
@@ -51,10 +53,12 @@ try:
             expect(page.locator("h1")).to_have_text("Musab Shahid")
             assert page.locator("main > section").count() == 5
             expect(page.locator(".hero-legend")).to_be_visible()
+            page.screenshot(path=str(OUT / f"home-top-{label}.png"))
             parts=[page.locator(s).bounding_box() for s in [".map-caption",".hero-map-image",".map-foot"]]
             assert all(parts), "Hero map components missing"
+            print(f"Hero geometry {label}: {parts}")
             assert parts[0]["y"]+parts[0]["height"] <= parts[1]["y"]+1
-            assert parts[1]["y"]+parts[1]["height"] <= parts[2]["y"]+1
+            assert parts[1]["y"]+parts[1]["height"] <= parts[2]["y"]+1, f"Hero image/caption overlap {label}: {parts}"
             page.locator("#atlas a").first.scroll_into_view_if_needed()
             expect(page.locator("#atlas a").first).to_have_attribute("href","heat-atlas.html")
             page.evaluate("""async () => {for (const img of document.images) img.loading='eager'; await Promise.all([...document.images].map(i=>i.decode()));}""")

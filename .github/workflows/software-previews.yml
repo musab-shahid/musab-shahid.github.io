@@ -1,0 +1,78 @@
+name: Capture software previews
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/software-previews.yml'
+      - 'scripts/capture_software.py'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: my-study
+            ref: e050c9aeb420a8c6577ef200ab01636b94c5281f
+            kind: vite
+          - app: examprep-hub
+            ref: 5fa180e72598d197515fbc5a6e13718df33eaa1a
+            kind: vite
+          - app: multan-hotspot-dashboard
+            ref: f08487942542fc90ccb1d9a5cd1a35460f2f8ee7
+            kind: static
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install playwright==1.51.0
+      - name: Locate browser
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "PORTFOLIO_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install chromium
+          fi
+      - name: Retrieve pinned public source
+        env:
+          APP: ${{ matrix.app }}
+          REVISION: ${{ matrix.ref }}
+        run: |
+          git init /tmp/source
+          git -C /tmp/source remote add origin "https://github.com/musab-shahid/$APP.git"
+          git -C /tmp/source fetch --depth 1 origin "$REVISION"
+          git -C /tmp/source checkout --detach FETCH_HEAD
+          test "$(git -C /tmp/source rev-parse HEAD)" = "$REVISION"
+      - name: Serve real application
+        env:
+          KIND: ${{ matrix.kind }}
+        run: |
+          cd /tmp/source
+          if [ "$KIND" = vite ]; then
+            npm ci --no-audit --no-fund
+            npm run dev -- --host 127.0.0.1 --port 8765 > /tmp/app-server.log 2>&1 &
+          else
+            python -m http.server 8765 --bind 127.0.0.1 > /tmp/app-server.log 2>&1 &
+          fi
+      - name: Capture actual desktop and mobile views
+        env:
+          APP: ${{ matrix.app }}
+          REVISION: ${{ matrix.ref }}
+        run: python scripts/capture_software.py "$APP" "$REVISION" http://127.0.0.1:8765/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: software-${{ matrix.app }}
+          path: |
+            /tmp/app-previews/
+            /tmp/app-server.log
+          if-no-files-found: ignore

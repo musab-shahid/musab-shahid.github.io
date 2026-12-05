@@ -37,3 +37,7 @@ Run `pip install playwright==1.51.0`, `python -m playwright install chromium`, t
 The homepage atlas now uses the compact `assets/atlas-observations.json` dataset shared with the full atlas. The original `assets/maps.json` remains the integrity reference. Keep the static header/footer consistent across pages; the 404 page is intentionally minimal.
 
 On CI, use the runner's installed Chrome/Chromium when available. For a local system browser, set `PORTFOLIO_CHROME` to its executable path instead of downloading Playwright Chromium.
+
+## Editorial structure and authentic software screenshots
+
+The homepage is a five-section introduction. Legacy `#atlas`, `#methods`, and `#reports` anchors link to their dedicated resources. The library includes a downloadable resource catalogue with reviewed source commits, format and provenance information. Full atlas and thermal lab retain the original data. The `Capture software previews` workflow runs three pinned public repositories in fresh, signed-out local browser contexts. Review the screenshot artifacts before publishing them; cloud and private accounts are excluded. Captures do not verify production deployments.
