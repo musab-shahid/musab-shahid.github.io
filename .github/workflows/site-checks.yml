@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: python scripts/check_site.py
+      - run: python scripts/sync_layout.py --check
       - run: |
           node --check script.js
           node --check thermal-lab.js

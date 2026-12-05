@@ -65,6 +65,9 @@ try:
             assert page.evaluate("[...document.images].every(i=>i.complete && i.naturalWidth>0)")
             page.screenshot(path=str(OUT / f"home-{label}.png"), full_page=True)
             print(f"Home {label}: {page.evaluate('document.documentElement.scrollHeight')} CSS px")
+            metrics=page.evaluate("""() => ({height:document.documentElement.scrollHeight, width:innerWidth, loadedImages:[...document.images].length, resourceBytes:performance.getEntriesByType('resource').reduce((n,r)=>n+(r.encodedBodySize||0),0), elapsedMs:Math.round(performance.now()), heading:document.querySelector('h1').innerText})""")
+            (OUT / f"home-{label}-metrics.json").write_text(json.dumps(metrics,indent=2))
+            print(f"Home metrics {label}: {metrics}")
             visit(page,"heat-atlas.html")
             expect(page.locator("#atlas-status")).to_contain_text("440 observations",timeout=10000)
             for selector in ["#left-map","#right-map"]:

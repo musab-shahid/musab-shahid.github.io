@@ -41,3 +41,7 @@ On CI, use the runner's installed Chrome/Chromium when available. For a local sy
 ## Editorial structure and authentic software screenshots
 
 The homepage is a five-section introduction. Legacy `#atlas`, `#methods`, and `#reports` anchors link to their dedicated resources. The library includes a downloadable resource catalogue with reviewed source commits, format and provenance information. Full atlas and thermal lab retain the original data. The `Capture software previews` workflow runs three pinned public repositories in fresh, signed-out local browser contexts. Review the screenshot artifacts before publishing them; cloud and private accounts are excluded. Captures do not verify production deployments.
+
+## Shared layout maintenance
+
+Edit `templates/header.txt` and `templates/footer.txt`, then run `python scripts/sync_layout.py` to regenerate the common sections of the checked-in static pages. `python scripts/sync_layout.py --check` detects drift. The site still deploys as static HTML with no browser-side template loading. The 404 page is deliberately excluded. Homepage smoke tests report actual browser geometry, local resource bytes and screenshot height; these are local laboratory observations, not production network or Lighthouse measurements.
