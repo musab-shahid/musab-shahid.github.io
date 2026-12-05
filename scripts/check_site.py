@@ -1,0 +1,104 @@
+"""Offline site structure and scientific-data integrity checks."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+import base64
+import json
+import math
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+errors = []
+def require(condition, message):
+    if not condition:
+        errors.append(message)
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__(convert_charrefs=True)
+        self.path = path
+        self.ids = set()
+        self.links = []
+        self.title = ""
+        self.in_title = False
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if "id" in a:
+            require(a["id"] not in self.ids, f"{self.path}: duplicate id {a['id']}")
+            self.ids.add(a["id"])
+        for key in ("href", "src"):
+            if a.get(key):
+                self.links.append(a[key])
+        if tag == "title":
+            self.in_title = True
+        if tag == "img":
+            require("alt" in a, f"{self.path}: image without alt")
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+    def handle_data(self, data):
+        if self.in_title:
+            self.title += data
+    handle_startendtag = handle_starttag
+
+pages = {}
+for path in sorted(ROOT.rglob("*.html")):
+    page = Page(path)
+    page.feed(path.read_text(encoding="utf-8"))
+    pages[path.resolve()] = page
+    require(bool(page.title.strip()), f"{path}: missing title")
+    require("main" in page.ids, f"{path}: missing main target")
+for path, page in pages.items():
+    for link in page.links:
+        parsed = urlsplit(link)
+        if parsed.scheme or parsed.netloc:
+            continue
+        local = unquote(parsed.path)
+        dest = ((ROOT / local.lstrip("/")) if local.startswith("/") else (path.parent / local if local else path)).resolve()
+        if dest.is_dir():
+            dest = dest / "index.html"
+        require(dest.is_file(), f"{path}: missing {link}")
+        if parsed.fragment and dest in pages:
+            require(unquote(parsed.fragment) in pages[dest].ids, f"{path}: missing anchor {link}")
+titles = json.loads((ROOT / "project-titles.json").read_text())
+for item in titles["research"]:
+    page = pages.get((ROOT / "projects" / (item["slug"] + ".html")).resolve())
+    require(page is not None and item["title"] in page.title, f"Formal title changed: {item['slug']}")
+
+raw = json.loads((ROOT / "assets/maps.json").read_text())
+atlas = json.loads((ROOT / "assets/atlas-observations.json").read_text())
+require(len(atlas["records"]) == 88, "Expected 88 areas")
+require(len({r["id"] for r in atlas["records"]}) == 88, "Duplicate atlas IDs")
+require(len(atlas["years"]) == 5, "Expected 5 years")
+for year in atlas["years"]:
+    original = {r["path"]: r for r in raw[year]}
+    require(len(original) == 88, f"Expected 88 geometries in {year}")
+    for record in atlas["records"]:
+        source = original.get(record["path"])
+        observation = record["observations"][year]
+        require(source is not None and all(observation[k] == source[k] for k in ("lst", "score", "category")), f"Atlas mismatch {record['id']} {year}")
+
+sample = json.loads((ROOT / "assets/thermal-sample.json").read_text())
+def unpack(record):
+    data = base64.b64decode(record["data"], validate=True)
+    require(len(data) == 4 * record["width"] * record["height"], "Unexpected raster length")
+    return struct.unpack("<" + "f" * (len(data) // 4), data)
+coarse = unpack(sample["coarse"])
+fine = unpack(sample["fine"])
+require(len(coarse) == 441 and len(fine) == 35721, "Unexpected thermal sample geometry")
+require(sample["coarse"]["tie"] == sample["fine"]["tie"], "Raster tie point mismatch")
+if len(coarse) == 441 and len(fine) == 35721:
+    maximum = 0.0
+    for row in range(21):
+        for col in range(21):
+            values = [fine[(row*9+y)*189+col*9+x] for y in range(9) for x in range(9)]
+            require(all(math.isfinite(v) and v != -9999 for v in values), "Invalid fine cell")
+            maximum = max(maximum, abs(sum(values)/81 - coarse[row*21+col]))
+    require(maximum < 0.00002, "Thermal parent-mean discrepancy")
+    require(abs(maximum - sample["sample"]["maxMeanDifferenceK"]) < 1e-10, "Sample diagnostics mismatch")
+
+if errors:
+    print("\n".join(errors))
+    sys.exit(1)
+print(f"Passed structural checks for {len(pages)} pages, 440 atlas observations and 441 thermal footprints.")
