@@ -28,7 +28,7 @@ def visit(page, path):
 try:
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get("PORTFOLIO_CHROME") or None)
-        for label, viewport in [("desktop", {"width":1280,"height":900}), ("mobile", {"width":390,"height":844})]:
+        for label, viewport in [("desktop", {"width":1280,"height":900}), ("mobile", {"width":390,"height":844}), ("tablet", {"width":768,"height":1024}), ("narrow", {"width":320,"height":720})]:
             context = browser.new_context(viewport=viewport, accept_downloads=True, reduced_motion="reduce")
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
             page = context.new_page()
@@ -38,7 +38,7 @@ try:
                 if path != "404.html":
                     expect(page.locator("#main-navigation")).to_have_count(1)
                     expect(page.locator(".site-footer")).to_have_count(1)
-                if path == "index.html" and label == "mobile":
+                if path == "index.html" and label in ("mobile","tablet","narrow"):
                     menu = page.locator(".menu-toggle")
                     expect(menu).to_be_visible()
                     expect(page.locator("#main-navigation")).to_be_hidden()
@@ -48,13 +48,19 @@ try:
                     expect(menu).to_have_attribute("aria-expanded","false")
                     expect(menu).to_be_focused()
             visit(page,"index.html")
-            page.locator("#atlas").scroll_into_view_if_needed()
-            expect(page.locator("#area")).to_be_enabled(timeout=10000)
-            assert page.locator("#atlasMap path").count() == 88
-            page.locator("#area").select_option(atlas_data["records"][0]["id"])
-            page.locator("#year").select_option("2003")
-            expect(page.locator("#inspection")).to_contain_text("2003")
+            expect(page.locator("h1")).to_have_text("Musab Shahid")
+            assert page.locator("main > section").count() == 5
+            expect(page.locator(".hero-legend")).to_be_visible()
+            parts=[page.locator(s).bounding_box() for s in [".map-caption",".hero-map-image",".map-foot"]]
+            assert all(parts), "Hero map components missing"
+            assert parts[0]["y"]+parts[0]["height"] <= parts[1]["y"]+1
+            assert parts[1]["y"]+parts[1]["height"] <= parts[2]["y"]+1
+            page.locator("#atlas a").first.scroll_into_view_if_needed()
+            expect(page.locator("#atlas a").first).to_have_attribute("href","heat-atlas.html")
+            page.evaluate("""async () => {for (const img of document.images) img.loading='eager'; await Promise.all([...document.images].map(i=>i.decode()));}""")
+            assert page.evaluate("[...document.images].every(i=>i.complete && i.naturalWidth>0)")
             page.screenshot(path=str(OUT / f"home-{label}.png"), full_page=True)
+            print(f"Home {label}: {page.evaluate('document.documentElement.scrollHeight')} CSS px")
             visit(page,"heat-atlas.html")
             expect(page.locator("#atlas-status")).to_contain_text("440 observations",timeout=10000)
             for selector in ["#left-map","#right-map"]:

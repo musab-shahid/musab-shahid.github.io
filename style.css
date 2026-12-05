@@ -37,36 +37,9 @@ header nav a {
   margin-top: 10px;
 }
 
-.atlas-text > p {
-  font-size: 1rem;
-}
 
-.atlas-controls {
-  display: grid;
-  grid-template-columns: minmax(7.5rem, .75fr) minmax(9rem, 1.25fr);
-  gap: 1rem;
-  max-width: 430px;
-  margin-block: 1.5rem;
-}
 
-.atlas-controls label {
-  margin: 0;
-  font-size: .875rem;
-  letter-spacing: normal;
-}
 
-.atlas-controls select {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  margin-top: .4rem;
-  padding: .5rem .6rem;
-  font: inherit;
-  color: #173e36;
-  background: #f2f0e6;
-  border: 1px solid #91a89a;
-  border-radius: 4px;
-}
 
 .atlas .note {
   font-size: .875rem;
@@ -135,11 +108,7 @@ header nav a {
 }
 
 @media (max-width: 24rem) {
-  .atlas-controls {
-    grid-template-columns: 1fr;
-  }
-}
-.thermal-study .case-figure img{height:auto}
+  .thermal-study .case-figure img{height:auto}
 
 
 /* Portfolio refinement: preserve the editorial palette and scientific figures. */
@@ -290,3 +259,30 @@ header nav .nav-cv{border:1px solid var(--ink);padding:0 .8rem;font-weight:600}
 .case-main .metric-grid strong{overflow-wrap:anywhere}
 header nav{min-width:0}
 @media(max-width:400px){.site-footer{gap:.75rem}.site-footer nav a{overflow-wrap:anywhere}.lab-inspector{padding:.85rem}.inspection-values>div{flex-wrap:wrap}.inspection-values dd{text-align:left}.lab-map-labels{flex-wrap:wrap}}
+
+/* Editorial homepage: five distinct sections, no duplicate embedded atlas. */
+.identity-hero{gap:clamp(1.5rem,5vw,4rem);grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding-block:clamp(1.75rem,4vw,3.5rem)}
+.identity-hero h1{font-size:clamp(3rem,6vw,5.75rem);margin:0 0 .5rem;letter-spacing:-.045em}
+.hero-tagline{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(1.4rem,2.7vw,2.4rem);line-height:1.2;margin:.5rem 0 1rem}.hero-tagline em{color:var(--teal)}
+.identity-hero .intro{margin:0 0 1.15rem;max-width:53ch}
+.hero-credentials{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem;margin-bottom:1.15rem}.hero-credentials span{color:var(--muted)}
+.hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.2rem}.hero-actions .hero-secondary{margin:0;min-height:44px;display:inline-flex;align-items:center}.hero-actions .button{gap:0}
+.identity-hero .hero-map{min-height:0;display:grid;grid-template-rows:auto auto auto;gap:.65rem;padding:clamp(.85rem,2vw,1.35rem);margin:0;overflow:visible;align-items:start}
+.identity-hero .map-caption,.identity-hero .map-foot{position:static;inset:auto;min-width:0}.identity-hero .map-caption{flex-wrap:wrap;gap:.3rem .75rem;font-size:.7rem;letter-spacing:.06em}
+.identity-hero .hero-map-image{width:100%;height:auto;max-height:360px;aspect-ratio:5/6;object-fit:contain;margin:0;transform:none}
+.identity-hero .map-foot{border-top:1px solid var(--line);padding-top:.65rem;gap:.3rem}.hero-legend{margin:0;gap:.8rem;flex-wrap:wrap;font-size:.75rem}.hero-legend span{white-space:nowrap}.hero-legend i{border:1px solid #52665a}.identity-hero .map-foot small{font-size:.75rem}.identity-hero .map-foot a{font-size:.8rem;font-weight:600}
+.home-research,.home-explore,.home-software,.home-about{padding-block:clamp(1.75rem,4vw,3.5rem);border-top:1px solid var(--line)}
+.home-research .section-heading,.home-explore .section-heading,.home-software .section-heading,.home-about .section-heading{margin-bottom:1.5rem;gap:1.25rem}
+.home-research h2,.home-explore h2,.home-software h2,.home-about h2{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.1}
+.home-feature{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1.5rem;align-items:center;border-top:2px solid var(--ink);padding:1.25rem 0}
+.home-feature .card-image{height:auto;aspect-ratio:2.3;margin:0}.home-feature h3{font-size:clamp(1.75rem,3vw,2.8rem);line-height:1.15;margin:.4rem 0 .75rem}
+.home-feature h3 a,.home-study-list h3 a,.home-explore-grid h3 a,.home-software-grid h3 a{text-decoration:none}.home-feature h3 a:hover,.home-study-list h3 a:hover,.home-explore-grid h3 a:hover,.home-software-grid h3 a:hover{text-decoration:underline}
+.home-study-list,.home-explore-grid,.home-software-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.6rem}.home-study-list article,.home-explore-grid article,.home-software-grid article{border-top:1px solid var(--line);padding:1rem 0;min-width:0}
+.home-study-list h3,.home-explore-grid h3,.home-software-grid h3{font-size:clamp(1.35rem,2.3vw,2rem);line-height:1.2;margin:.4rem 0;overflow-wrap:anywhere}.home-study-list .project-number,.home-feature .project-number,.home-software-grid .project-number{font-size:.7rem;letter-spacing:.04em;margin:0}
+.home-feature p,.home-explore-grid p,.home-software-grid p{color:var(--muted);margin:.5rem 0}.home-resource-link{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;border-top:1px solid var(--line);padding:.5rem 0;font-size:.875rem;font-weight:600}.home-resource-link a{display:inline-flex;align-items:center;min-height:44px}
+.home-explore{background:#e8ebe2}.home-about .section-heading>p{max-width:60ch}.site-footer{padding-block:1.25rem;gap:1rem}.site-footer nav{display:flex;flex-flow:row wrap;align-items:center;gap:0 .85rem}.site-footer nav a{min-height:44px}
+@media(max-width:850px){.identity-hero{grid-template-columns:1fr}.identity-hero .hero-map-image{max-height:300px}.home-feature{grid-template-columns:1fr}.home-feature .card-image{max-height:220px}}
+@media(max-width:560px){.home-study-list,.home-explore-grid,.home-software-grid{grid-template-columns:1fr}.identity-hero .hero-map-image{max-height:245px}.identity-hero .eyebrow{margin-bottom:.6rem}.hero-credentials{font-size:.82rem}.hero-actions{gap:.3rem 1rem}.hero-tagline{font-size:1.6rem}.site-footer{grid-template-columns:1fr}.site-footer>div{grid-column:auto}}
+/* Compact interactive workspace; keep labels and controls in natural document flow. */
+.atlas-page,.thermal-lab{padding-block:clamp(1.5rem,3vw,2.5rem)}.atlas-page .case-section,.thermal-lab .case-section{margin:1.5rem 0}.atlas-page .case-lead,.thermal-lab .case-lead{font-size:1.05rem}.atlas-full-controls{padding:.75rem;gap:.65rem;margin:.75rem 0}.atlas-comparison svg{max-height:400px}.atlas-full-legend{margin:.65rem 0}.atlas-page .metric-grid{margin:.75rem 0}.atlas-profile{margin:.75rem 0}.atlas-page .case-context,.thermal-lab .case-context{line-height:1.5}.atlas-summary-strip{padding:.65rem .8rem;background:#e8ebe2;font-weight:600;margin:.6rem 0}.thermal-lab .raster-stage{max-width:510px}.thermal-lab .lab-layout{gap:1.25rem}.thermal-lab fieldset{padding:.65rem;margin:.65rem 0}.thermal-lab .inspection-values>div{padding:.45rem 0}
+@media(max-width:700px){.atlas-comparison{grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem}.atlas-comparison figure{padding:.35rem}.atlas-comparison svg{max-height:270px}.atlas-full-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-full-controls label{font-size:.78rem}.atlas-full-controls input,.atlas-full-controls select,.atlas-full-controls button{font-size:.8rem;padding:.35rem}.atlas-comparison figcaption{font-size:.7rem}.thermal-lab .lab-map-panel{display:flex;flex-direction:column}.thermal-lab .lab-map-panel fieldset{order:-1}}

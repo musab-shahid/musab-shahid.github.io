@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "notes": "Reviewed repository snapshots, not certified report-release equivalence. External folders are not revision-verified. Local PDF and ZIP file sizes refer to the portfolio copies.",
+  "projects": [
+    {
+      "project": "multan-thermal-sharpening",
+      "title": "Sharpening Landsat surface temperature in Multan",
+      "sourceCommit": "52a7bf74959b518b4abc80508b9efcfb59e1b608",
+      "sourceUrl": "https://github.com/musab-shahid/multan-thermal-sharpening/tree/52a7bf74959b518b4abc80508b9efcfb59e1b608",
+      "resources": [
+        {
+          "title": "Full research report",
+          "kind": "report",
+          "format": "PDF",
+          "url": "downloads/Multan_thermal_sharpening.pdf",
+          "version": "Portfolio copy · 619 KB"
+        },
+        {
+          "title": "Python code and tests",
+          "kind": "code",
+          "format": "Repository source",
+          "url": "https://github.com/musab-shahid/multan-thermal-sharpening/tree/52a7bf74959b518b4abc80508b9efcfb59e1b608",
+          "version": "Source 52a7bf7"
+        },
+        {
+          "title": "Paired GeoTIFF samples",
+          "kind": "dataset",
+          "format": "Repository data",
+          "url": "https://github.com/musab-shahid/multan-thermal-sharpening/tree/52a7bf74959b518b4abc80508b9efcfb59e1b608/demonstration/2022-05-10",
+          "version": "Source 52a7bf7"
+        },
+        {
+          "title": "Citation",
+          "kind": "citation",
+          "format": "Citation File Format",
+          "url": "https://github.com/musab-shahid/multan-thermal-sharpening/blob/52a7bf74959b518b4abc80508b9efcfb59e1b608/CITATION.cff",
+          "version": "Source 52a7bf7"
+        },
+        {
+          "title": "Interactive lab",
+          "kind": "interactive",
+          "format": "Web tool",
+          "url": "thermal-resolution-lab.html",
+          "version": "Current portfolio page"
+        }
+      ]
+    },
+    {
+      "project": "multan-environmental-heat-screening",
+      "title": "Spatiotemporal Urban Heat Vulnerability Assessment — Multan, Pakistan (2003–2023)",
+      "sourceCommit": "7466f8bcad60f0d435b2100c672fa75e34bbe5e9",
+      "sourceUrl": "https://github.com/musab-shahid/multan-environmental-heat-screening/tree/7466f8bcad60f0d435b2100c672fa75e34bbe5e9",
+      "resources": [
+        {
+          "title": "Seven-page research report",
+          "kind": "report",
+          "format": "PDF",
+          "url": "assets/Multan_Environmental_Heat_Screening_Report.pdf",
+          "version": "Portfolio copy · 728 KB"
+        },
+        {
+          "title": "Map book",
+          "kind": "gis",
+          "format": "PDF",
+          "url": "downloads/Multan_Heat_Screening_Map_Book.pdf",
+          "version": "Portfolio copy · 1236 KB"
+        },
+        {
+          "title": "GIS project",
+          "kind": "gis",
+          "format": "ZIP",
+          "url": "downloads/Multan_Heat_Screening_GIS.zip",
+          "version": "Portfolio copy · 352 KB"
+        },
+        {
+          "title": "Executed notebook",
+          "kind": "notebook",
+          "format": "Jupyter notebook",
+          "url": "https://github.com/musab-shahid/multan-environmental-heat-screening/blob/7466f8bcad60f0d435b2100c672fa75e34bbe5e9/notebooks/Analysis.ipynb",
+          "version": "Source 7466f8b"
+        },
+        {
+          "title": "Results and source data",
+          "kind": "code",
+          "format": "Repository source",
+          "url": "https://github.com/musab-shahid/multan-environmental-heat-screening/tree/7466f8bcad60f0d435b2100c672fa75e34bbe5e9",
+          "version": "Source 7466f8b"
+        },
+        {
+          "title": "Spatial and weight methods",
+          "kind": "code",
+          "format": "Markdown",
+          "url": "https://github.com/musab-shahid/multan-environmental-heat-screening/blob/7466f8bcad60f0d435b2100c672fa75e34bbe5e9/docs/ROBUSTNESS.md",
+          "version": "Source 7466f8b"
+        },
+        {
+          "title": "Complete release",
+          "kind": "archive",
+          "format": "External folder",
+          "url": "https://drive.google.com/drive/folders/1dfVXd1OIItiuhtQW7iiiRdT64lMeoDLL",
+          "version": "External access / revision unverified"
+        },
+        {
+          "title": "Interactive atlas",
+          "kind": "interactive",
+          "format": "Web tool",
+          "url": "heat-atlas.html",
+          "version": "Current portfolio page"
+        }
+      ]
+    },
+    {
+      "project": "south-punjab-drought-analysis",
+      "title": "Drought Event Analysis in South Punjab, Pakistan",
+      "sourceCommit": "873388f64da50b9a9e13f18973103e7d8f2fbe61",
+      "sourceUrl": "https://github.com/musab-shahid/south-punjab-drought-analysis/tree/873388f64da50b9a9e13f18973103e7d8f2fbe61",
+      "resources": [
+        {
+          "title": "Full revised report",
+          "kind": "report",
+          "format": "PDF",
+          "url": "downloads/Drought_Event_Analysis_South_Punjab_Report.pdf",
+          "version": "Portfolio copy · 876 KB"
+        },
+        {
+          "title": "Results",
+          "kind": "dataset",
+          "format": "Repository data",
+          "url": "https://github.com/musab-shahid/south-punjab-drought-analysis/tree/873388f64da50b9a9e13f18973103e7d8f2fbe61/data/outputs",
+          "version": "Source 873388f"
+        },
+        {
+          "title": "Code",
+          "kind": "code",
+          "format": "Repository source",
+          "url": "https://github.com/musab-shahid/south-punjab-drought-analysis/tree/873388f64da50b9a9e13f18973103e7d8f2fbe61/scripts",
+          "version": "Source 873388f"
+        },
+        {
+          "title": "Figures",
+          "kind": "figure",
+          "format": "Figure collection",
+          "url": "https://github.com/musab-shahid/south-punjab-drought-analysis/tree/873388f64da50b9a9e13f18973103e7d8f2fbe61/figures",
+          "version": "Source 873388f"
+        },
+        {
+          "title": "Reproduction",
+          "kind": "archive",
+          "format": "External folder",
+          "url": "https://drive.google.com/drive/folders/1Nnk_-ldtT32jwGUrnzeHbKRUny1FVxGn",
+          "version": "External access / revision unverified"
+        },
+        {
+          "title": "Methods and sources",
+          "kind": "code",
+          "format": "Markdown",
+          "url": "https://github.com/musab-shahid/south-punjab-drought-analysis/blob/873388f64da50b9a9e13f18973103e7d8f2fbe61/docs/PROVENANCE.md",
+          "version": "Source 873388f"
+        }
+      ]
+    },
+    {
+      "project": "multan-era5-monsoon-analysis",
+      "title": "Monsoon Rainfall &amp; Flood-Risk Analysis for Multan",
+      "sourceCommit": "b1dba5c8931cbded06c816e1bedf29f8b18ffb90",
+      "sourceUrl": "https://github.com/musab-shahid/multan-era5-monsoon-analysis/tree/b1dba5c8931cbded06c816e1bedf29f8b18ffb90",
+      "resources": [
+        {
+          "title": "Final research report",
+          "kind": "report",
+          "format": "PDF",
+          "url": "downloads/Multan_Monsoon_Final_Report.pdf",
+          "version": "Portfolio copy · 212 KB"
+        },
+        {
+          "title": "Results",
+          "kind": "dataset",
+          "format": "Repository data",
+          "url": "https://github.com/musab-shahid/multan-era5-monsoon-analysis/tree/b1dba5c8931cbded06c816e1bedf29f8b18ffb90/results/final",
+          "version": "Source b1dba5c"
+        },
+        {
+          "title": "Code and methods",
+          "kind": "code",
+          "format": "Repository source",
+          "url": "https://github.com/musab-shahid/multan-era5-monsoon-analysis/tree/b1dba5c8931cbded06c816e1bedf29f8b18ffb90",
+          "version": "Source b1dba5c"
+        },
+        {
+          "title": "Original project archive",
+          "kind": "archive",
+          "format": "Markdown guide",
+          "url": "https://github.com/musab-shahid/multan-era5-monsoon-analysis/blob/b1dba5c8931cbded06c816e1bedf29f8b18ffb90/docs/PROJECT_GUIDE.md",
+          "version": "Source b1dba5c"
+        }
+      ]
+    },
+    {
+      "project": "multan-uhi-analysis",
+      "title": "Spatiotemporal Analysis of Urban Heat Island Effect in Multan, Pakistan (2013–2023)",
+      "sourceCommit": "408ff9b0aad9b233e5de255567ac5d55f1bfb37a",
+      "sourceUrl": "https://github.com/musab-shahid/multan-uhi-analysis/tree/408ff9b0aad9b233e5de255567ac5d55f1bfb37a",
+      "resources": [
+        {
+          "title": "Undergraduate report",
+          "kind": "report",
+          "format": "PDF",
+          "url": "https://github.com/musab-shahid/multan-uhi-analysis/blob/408ff9b0aad9b233e5de255567ac5d55f1bfb37a/FYP_Multan_UHI_Report.pdf",
+          "version": "Source 408ff9b"
+        },
+        {
+          "title": "Results brief",
+          "kind": "report",
+          "format": "PDF",
+          "url": "downloads/Multan_UHI_Results_Brief.pdf",
+          "version": "Portfolio copy · 179 KB"
+        },
+        {
+          "title": "Research poster",
+          "kind": "figure",
+          "format": "PNG",
+          "url": "https://github.com/musab-shahid/multan-uhi-analysis/blob/408ff9b0aad9b233e5de255567ac5d55f1bfb37a/fyp-canva-poster.png",
+          "version": "Source 408ff9b"
+        },
+        {
+          "title": "Results and code",
+          "kind": "code",
+          "format": "Repository source",
+          "url": "https://github.com/musab-shahid/multan-uhi-analysis/tree/408ff9b0aad9b233e5de255567ac5d55f1bfb37a",
+          "version": "Source 408ff9b"
+        }
+      ]
+    }
+  ]
+}
