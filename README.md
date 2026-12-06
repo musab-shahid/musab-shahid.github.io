@@ -64,3 +64,5 @@ The annotated GitHub tag `v1.0.0` resolves to `52a7bf74959b518b4abc80508b9efcfb5
 - **Software screenshots.** The homepage reuses the reviewed desktop captures in `assets/software/`.
 - **Navigation state.** On the homepage `script.js` sets `aria-current="location"` on the navigation link for the section in view. Inner pages keep `aria-current="page"` from `templates/header.txt`.
 - **Motion.** The only automatic animation is a single reveal of the hero map on load, disabled under `prefers-reduced-motion`. Hover transitions answer user actions only.
+
+The smoke suite also guards the sticky header and homepage motion: the skip link must be visible and unobscured on desktop and mobile, navigation anchors must land below the sticky header, the open mobile menu must fit and scroll within short landscape screens (667 x 375 and 568 x 320), the method tags must stay plain text with a single capability-matrix link, and the hero reveal and smooth scrolling must be off under `prefers-reduced-motion`.
