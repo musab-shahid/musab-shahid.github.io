@@ -138,6 +138,13 @@ preview=(ROOT / "assets/thermal-hero-preview.webp").read_bytes()
 require(len(preview)==109380 and hashlib.sha256(preview).hexdigest()=="2552e8f92f2efffd24d35e0abb9e4fedbf0bbb65e23ea3d6bb6e011abccd2ac2", "Homepage figure preview changed; regenerate and update its provenance")
 require(len(preview) < (ROOT / "assets/thermal-may-multan.png").stat().st_size, "Homepage preview should be smaller than source")
 
+# Keep the archived release citation consistent across the public research entry points.
+thermal_release = next(p["release"] for p in catalogue["projects"] if p["project"] == "multan-thermal-sharpening")
+require(thermal_release["version"] == "1.0.0" and thermal_release["sourceCommit"] == "52a7bf74959b518b4abc80508b9efcfb59e1b608", "Thermal release identity mismatch")
+require(thermal_release["doiUrl"] == "https://doi.org/" + thermal_release["doi"], "DOI URL mismatch")
+for path in ("index.html","profile.html","materials.html","projects/multan-thermal-sharpening.html","thermal-resolution-lab.html","research-software.html"):
+    require(thermal_release["doiUrl"] in pages[(ROOT/path).resolve()].links, f"Missing archived release link: {path}")
+
 if errors:
     print("\n".join(errors))
     sys.exit(1)

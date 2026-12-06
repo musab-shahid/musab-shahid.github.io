@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "notes": "Reviewed repository snapshots, not certified report-release equivalence. External folders are not revision-verified. Local PDF and ZIP file sizes refer to the portfolio copies.",
+  "notes": "Reviewed repository snapshots. Thermal v1.0.0 matches the pinned research commit; the DOI is recorded in the updated upstream citation file. Drive folders identified via authenticated metadata; restricted access. Local research downloads are byte-identical to their reviewed repository sources.",
   "projects": [
     {
       "project": "multan-thermal-sharpening",
@@ -13,7 +13,7 @@
           "kind": "report",
           "format": "PDF",
           "url": "downloads/Multan_thermal_sharpening.pdf",
-          "version": "Portfolio copy · 619 KB"
+          "version": "Portfolio copy · identical to tagged report · 619 KB"
         },
         {
           "title": "Python code and tests",
@@ -43,7 +43,17 @@
           "url": "thermal-resolution-lab.html",
           "version": "Current portfolio page"
         }
-      ]
+      ],
+      "release": {
+        "version": "1.0.0",
+        "date": "2026-12-05",
+        "doi": "10.5281/zenodo.24854233",
+        "doiUrl": "https://doi.org/10.5281/zenodo.24854233",
+        "githubRelease": "https://github.com/musab-shahid/multan-thermal-sharpening/releases/tag/v1.0.0",
+        "sourceCommit": "52a7bf74959b518b4abc80508b9efcfb59e1b608",
+        "citationFile": "https://github.com/musab-shahid/multan-thermal-sharpening/blob/3bfa96d998ea5707fadf6c9733772dae863dd9cd/CITATION.cff",
+        "type": "Archived software and research materials; not a claim of peer review."
+      }
     },
     {
       "project": "multan-environmental-heat-screening",
@@ -98,7 +108,7 @@
           "kind": "archive",
           "format": "External folder",
           "url": "https://drive.google.com/drive/folders/1dfVXd1OIItiuhtQW7iiiRdT64lMeoDLL",
-          "version": "External access / revision unverified"
+          "version": "Drive release folder verified; restricted access"
         },
         {
           "title": "Interactive atlas",
@@ -148,7 +158,7 @@
           "kind": "archive",
           "format": "External folder",
           "url": "https://drive.google.com/drive/folders/1Nnk_-ldtT32jwGUrnzeHbKRUny1FVxGn",
-          "version": "External access / revision unverified"
+          "version": "Drive release folder verified; restricted access"
         },
         {
           "title": "Methods and sources",
