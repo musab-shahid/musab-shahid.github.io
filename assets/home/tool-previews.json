@@ -1,0 +1,18 @@
+{
+  "thermal-lab": {
+    "page": "thermal-resolution-lab.html",
+    "selector": ".raster-stage",
+    "width": 510,
+    "height": 511,
+    "bytes": 59926,
+    "sha256": "faa0a04c9ae33c27750c4f28f6cc6eae6e3a8f290a18f4a21f61a3eec5270e7f"
+  },
+  "heat-atlas": {
+    "page": "heat-atlas.html",
+    "selector": ".atlas-comparison",
+    "width": 1152,
+    "height": 457,
+    "bytes": 31336,
+    "sha256": "fbef8c859ad31d580a0a7a2a60358ab1755082d93792b4ef431f55d5bce91615"
+  }
+}

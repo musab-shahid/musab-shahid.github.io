@@ -21,7 +21,7 @@ for path in sorted(ROOT.rglob("*.html")):
             template=template.replace("{{"+key+"}}",value)
         return template
     source = path.read_text(encoding="utf-8")
-    result, nh = re.subn(r"<header>.*?</header>", lambda _:render(header), source, count=1, flags=re.S)
+    result, nh = re.subn(r"<header\b[^>]*>.*?</header>", lambda _:render(header), source, count=1, flags=re.S)
     result, nf = re.subn(r"<footer\b[^>]*>.*?</footer>", lambda _:render(footer), result, count=1, flags=re.S)
     if nh != 1 or nf != 1:
         raise SystemExit(f"Missing common layout: {rel}")

@@ -3,6 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import base64
+import hashlib
 import json
 import math
 import struct
@@ -117,6 +118,21 @@ for project in catalogue["projects"]:
         if not urlsplit(item["url"]).scheme:
             require((ROOT / item["url"]).is_file(), f"Missing catalogue resource {item['url']}")
 
+# Verify homepage thumbnails and real tool captures against their recorded hashes.
+for manifest_name in ("thumbnails.json", "tool-previews.json"):
+    home_manifest = json.loads((ROOT / "assets/home" / manifest_name).read_text(encoding="utf-8"))
+    for key, item in home_manifest.items():
+        target = ROOT / "assets/home" / (key + ".webp")
+        require(target.is_file(), f"Missing homepage asset: {target.name}")
+        if target.is_file():
+            data = target.read_bytes()
+            require(len(data) == item["bytes"] and hashlib.sha256(data).hexdigest() == item["sha256"], f"Homepage asset changed without regenerating: {target.name}")
+        if "source" in item:
+            require((ROOT / item["source"]).is_file(), f"Thumbnail source missing: {item['source']}")
+for font in ("dm-sans-latin-400-normal", "dm-sans-latin-500-normal", "dm-sans-latin-600-normal", "dm-sans-latin-700-normal", "libre-caslon-display-latin-400-normal"):
+    require((ROOT / "assets/fonts" / (font + ".woff2")).is_file(), f"Missing self-hosted font: {font}")
+require("fonts.googleapis.com" not in (ROOT / "style.css").read_text(encoding="utf-8"), "Stylesheet should not load fonts from a third party")
+
 # Focused WCAG 2.x text-contrast checks, not a whole-site accessibility audit.
 import re
 css = (ROOT / "style.css").read_text(encoding="utf-8")
@@ -128,7 +144,7 @@ def luminance(hexcolor):
 def contrast(a,b):
     l1,l2=sorted((luminance(a),luminance(b)))
     return (l2+0.05)/(l1+0.05)
-for fg,bg in [(tokens["ink"],tokens["paper"]),(tokens["muted"],tokens["paper"]),(tokens["muted"],"#e8ebe2"),(tokens["teal-text"],tokens["paper"]),(tokens["teal-text"],"#e8ebe2"),("#ffffff",tokens["ink"])]:
+for fg,bg in [(tokens["ink"],tokens["paper"]),(tokens["muted"],tokens["paper"]),(tokens["muted"],"#e8ebe2"),(tokens["teal-text"],tokens["paper"]),(tokens["teal-text"],"#e8ebe2"),("#ffffff",tokens["ink"]),(tokens["paper"],tokens["ink"]),("#d9ddd2",tokens["ink"]),(tokens["ink"],tokens["surface"])]:
     result=contrast(fg,bg)
     require(result >= 4.5, f"Text contrast {fg} on {bg}: {result:.2f}:1")
     print(f"Palette contrast {fg} on {bg}: {result:.2f}:1")
