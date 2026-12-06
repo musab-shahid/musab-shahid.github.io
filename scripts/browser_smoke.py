@@ -126,6 +126,74 @@ try:
             expect(page.locator("#raster-status")).to_contain_text("could not load")
             expect(page.locator("#divider")).to_be_disabled()
             context.close()
+        # Regression checks for the sticky header, mobile menu and homepage motion.
+        def fresh(viewport, motion="reduce"):
+            ctx = browser.new_context(viewport=viewport, reduced_motion=motion)
+            ctx.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+            pg = ctx.new_page()
+            pg.on("pageerror", lambda e: errors.append(str(e)))
+            return ctx, pg
+
+        desktop_vp = {"width": 1280, "height": 900}
+        mobile_vp = {"width": 390, "height": 844}
+        for label, vp in [("desktop", desktop_vp), ("mobile", mobile_vp)]:
+            ctx, pg = fresh(vp)
+            # The skip link must be visible, unobscured by the sticky header, and work from the keyboard.
+            for path in ("index.html", "profile.html", "materials.html"):
+                pg.goto(base + path, wait_until="load")
+                pg.keyboard.press("Tab")
+                skip = pg.locator(".skip-link")
+                expect(skip).to_be_focused()
+                box = skip.bounding_box()
+                assert box and box["y"] >= 0 and box["y"] + box["height"] <= vp["height"], f"Skip link off-screen: {path} {label} {box}"
+                covered = pg.evaluate("""() => {
+                    const r = document.querySelector('.skip-link').getBoundingClientRect();
+                    const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                    return !el || !el.closest('.skip-link');
+                }""")
+                assert not covered, f"Skip link is hidden behind another element: {path} {label}"
+                pg.keyboard.press("Enter")
+                assert pg.evaluate("location.hash") == "#main", f"Skip link did not move to main: {path} {label}"
+            # Navigation anchors must land below the sticky header, not under it.
+            pg.goto(base + "index.html", wait_until="load")
+            for link_text, target in [("Research", "research"), ("Explore", "explore"), ("Software", "tools"), ("Contact", "contact")]:
+                if label == "mobile":
+                    pg.locator(".menu-toggle").click()
+                pg.locator("#main-navigation").get_by_text(link_text, exact=True).click()
+                pg.wait_for_timeout(250)
+                header_bottom = pg.evaluate("document.querySelector('.site-header').getBoundingClientRect().bottom")
+                target_top = pg.evaluate(f"document.getElementById('{target}').getBoundingClientRect().top")
+                assert target_top >= header_bottom - 1, f"#{target} is hidden under the sticky header at {label}: top {target_top}, header bottom {header_bottom}"
+            ctx.close()
+
+        # Short landscape phones: the open menu must fit the viewport and scroll to its last item.
+        for vp in ({"width": 667, "height": 375}, {"width": 568, "height": 320}):
+            ctx, pg = fresh(vp)
+            pg.goto(base + "index.html", wait_until="load")
+            pg.locator(".menu-toggle").click()
+            nav = pg.locator("#main-navigation")
+            expect(nav).to_be_visible()
+            nav_bottom = pg.evaluate("document.getElementById('main-navigation').getBoundingClientRect().bottom")
+            assert nav_bottom <= vp["height"] + 1, f"Open menu extends past the viewport at {vp}: bottom {nav_bottom}"
+            pg.evaluate("(() => { const n = document.getElementById('main-navigation'); n.scrollTop = n.scrollHeight; })()")
+            contact = pg.evaluate("(() => { const r = document.querySelector('.nav-contact').getBoundingClientRect(); return {top: r.top, bottom: r.bottom}; })()")
+            assert contact["top"] >= 0 and contact["bottom"] <= vp["height"] + 1, f"Contact is unreachable in the open menu at {vp}: {contact}"
+            ctx.close()
+
+        # Homepage content and motion.
+        ctx, pg = fresh(desktop_vp)
+        pg.goto(base + "index.html", wait_until="load")
+        assert pg.locator(".home-hero a[href='profile.html#capability-matrix']").count() == 1, "Method tags should be plain text with one capability-matrix link"
+        expect(pg.locator(".contact-primary")).to_have_text("Connect on LinkedIn ↗")
+        assert pg.evaluate("getComputedStyle(document.querySelector('.hero-map-image')).animationName") == "none", "Hero animation must be off for reduced motion"
+        assert pg.evaluate("getComputedStyle(document.documentElement).scrollBehavior") == "auto", "Smooth scrolling must be off for reduced motion"
+        ctx.close()
+        ctx, pg = fresh(desktop_vp, "no-preference")
+        pg.goto(base + "index.html", wait_until="load")
+        assert "map-reveal" in pg.evaluate("getComputedStyle(document.querySelector('.hero-map-image')).animationName"), "Hero reveal missing without a reduced-motion preference"
+        pg.wait_for_function("getComputedStyle(document.querySelector('.hero-map-image')).clipPath.startsWith('inset(0px')", timeout=5000)
+        expect(pg.locator(".hero-map-image")).to_be_visible()
+        ctx.close()
         browser.close()
     assert not errors, f"Uncaught browser errors: {errors}"
     print("Chromium desktop/mobile smoke tests passed.")

@@ -30,3 +30,33 @@ menu.parentElement.addEventListener('keydown', event => {
 compactNavigation.addEventListener('change', fitNavigation);
 fitNavigation();
 }
+
+/* Mark the homepage section in view in the main navigation. */
+(function () {
+  const links = new Map();
+  document.querySelectorAll('#main-navigation a[href*="index.html#"]').forEach(link => {
+    links.set(link.getAttribute('href').split('#')[1], link);
+  });
+  const onHome = /(^|\/)(index\.html)?$/.test(location.pathname);
+  if (!onHome || !links.size || !('IntersectionObserver' in window)) return;
+  const sections = { research: 'research', explore: 'explore', tools: 'tools', about: 'contact' };
+  const visible = new Map();
+  function mark() {
+    let current = null;
+    for (const id of Object.keys(sections)) {
+      if (visible.get(id)) current = sections[id];
+    }
+    links.forEach((link, key) => {
+      if (key === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => visible.set(entry.target.id, entry.isIntersecting));
+    mark();
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(sections).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+})();

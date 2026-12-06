@@ -1,0 +1,38 @@
+{
+  "heat-screening": {
+    "source": "assets/relative_screening_maps.png",
+    "file": "assets/home/heat-screening.webp",
+    "width": 960,
+    "height": 420,
+    "bytes": 47012,
+    "sha256": "5f128f1709de4968246e625f25bf166a0b458a2005d539ff9f9c58b93d9fb7f4",
+    "sourceBytes": 585795
+  },
+  "drought": {
+    "source": "assets/drought-events.png",
+    "file": "assets/home/drought.webp",
+    "width": 960,
+    "height": 555,
+    "bytes": 28598,
+    "sha256": "ca44e35f1379c0ed2d03c6479d15fc70f0b088c32cb2d8aeebb9a09192087cc0",
+    "sourceBytes": 54583
+  },
+  "monsoon": {
+    "source": "assets/monsoon-rainfall_by_year.png",
+    "file": "assets/home/monsoon.webp",
+    "width": 960,
+    "height": 422,
+    "bytes": 18522,
+    "sha256": "a836b7c87c7f06965b37afa3e4ac8d0790156fff3a7bd6a091f7e1fe8983ab00",
+    "sourceBytes": 67345
+  },
+  "uhi": {
+    "source": "assets/uhi-seasonal_surface_temperature.png",
+    "file": "assets/home/uhi.webp",
+    "width": 960,
+    "height": 441,
+    "bytes": 16318,
+    "sha256": "b2ce016426e5e016ddd489f3d2860a17b50daf207ece4e6731126754e4ab796d",
+    "sourceBytes": 70683
+  }
+}
