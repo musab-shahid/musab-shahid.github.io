@@ -542,22 +542,33 @@ a:hover{color:var(--teal-text)}
 @media (min-width:75rem){
   .case-main.has-toc{display:grid;grid-template-columns:minmax(0,1fr) 15rem;column-gap:3.5rem;max-width:1280px}
   .case-main.has-toc>*{grid-column:1}
-  .case-main.has-toc>.page-toc{grid-column:2;grid-row:1 / span 60;align-self:start;position:sticky;top:5.5rem;margin:0;background:none;border:0;border-left:2px solid var(--line)}
-  .page-toc summary{padding:0 0 0 1rem;cursor:default;pointer-events:none}
+  .case-main.has-toc>.page-toc{grid-column:2;grid-row:1 / span 60;align-self:start;position:sticky;top:5.5rem;margin:0;background:none;border:0;border-left:2px solid var(--line);max-height:calc(100vh - 7rem);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+  .page-toc summary{padding:0 0 0 1rem;cursor:default}
   .page-toc summary::after{display:none}
   .page-toc ol{padding-left:2.1rem}
   .page-toc a{font-size:.875rem}
 }
 
-/* Print: readable case studies and CV page, with external link addresses shown. */
+/* Print: A4 pages with margins, tables that fit the text column, figures kept whole,
+   chart fills preserved, and external link addresses shown. */
+@page{size:A4;margin:16mm 15mm}
 @media print{
-  .site-header,.site-footer,.skip-link,.menu-toggle,.page-toc,.case-next,.breadcrumbs,.profile-actions,.hero-skills-link{display:none!important}
-  body{background:#fff;color:#000;font-size:11pt;line-height:1.5}
-  .case-main,.case-main.has-toc{display:block;max-width:none;padding:0}
+  .site-header,.site-footer,.skip-link,.menu-toggle,.page-toc,.case-next,.breadcrumbs,.profile-actions,.hero-skills-link,.library-controls,#library-status{display:none!important}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.5}
+  .case-main,.case-main.has-toc{display:block;max-width:none;margin:0;padding:0}
   a{color:inherit;text-decoration:none}
   .case-main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;overflow-wrap:anywhere}
-  figure,table,tr,.metric-grid>div,.status-note{break-inside:avoid}
-  h1,h2,h3{break-after:avoid;color:#000}
-  .case-figure img{max-height:none}
+  .case-main p:has(> a.button){display:block}
+  .table-scroll{overflow:visible;border:0}
+  .materials-table,.capability-matrix{min-width:0;width:100%;font-size:8.5pt}
+  .materials-table th,.materials-table td{padding:4px 6px}
+  .materials-table a{white-space:normal;overflow-wrap:anywhere}
+  .materials-table thead{display:table-header-group}
+  tr,figure,.case-figure,.result-panel,.metric-grid>div,.status-note,.library-card,.library-resources a,.workflow li{break-inside:avoid}
+  h1,h2,h3,caption{break-after:avoid;color:#000}
+  p:has(+ .table-scroll),p:has(+ .library-resources){break-after:avoid}
+  .table-scroll{break-before:avoid}
+  .bar-fill,.bar-track,.legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .case-figure img{max-width:100%;max-height:none}
   .button{border:1px solid #000;background:none;color:#000}
 }

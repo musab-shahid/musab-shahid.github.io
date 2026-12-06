@@ -67,6 +67,7 @@ fitNavigation();
   if (!main) return;
   const headings = [...main.querySelectorAll(':scope > section > h2')];
   if (headings.length < 5) return;
+  // Headings carry permanent IDs in the HTML; generate one only if a page lacks it.
   const used = new Set([...document.querySelectorAll('[id]')].map(el => el.id));
   headings.forEach(h => {
     if (h.id) return;
@@ -97,24 +98,36 @@ fitNavigation();
   main.insertBefore(nav, headings[0].closest('section'));
   main.classList.add('has-toc');
 
+  // Wide screens: always open, and the heading is inert so mouse and keyboard behave the same.
   const wide = window.matchMedia('(min-width: 75rem)');
-  const syncOpen = () => { details.open = wide.matches; };
-  syncOpen();
-  wide.addEventListener('change', syncOpen);
+  const syncLayout = () => {
+    details.open = wide.matches;
+    summary.inert = wide.matches;
+  };
+  syncLayout();
+  wide.addEventListener('change', syncLayout);
 
-  if (!('IntersectionObserver' in window)) return;
-  const links = new Map(headings.map((h, i) => [h.id, list.children[i].firstChild]));
-  const visible = new Set();
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const id = entry.target.querySelector(':scope > h2').id;
-      if (entry.isIntersecting) visible.add(id); else visible.delete(id);
+  // The current section is the last heading at or above a line just under the sticky header;
+  // at the very bottom of the page, where later sections cannot reach that line, it is the last one.
+  const links = headings.map((h, i) => list.children[i].firstChild);
+  let frame = 0;
+  function update() {
+    frame = 0;
+    const line = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 90) + 30;
+    let current = -1;
+    headings.forEach((h, i) => {
+      if (h.getBoundingClientRect().top <= line) current = i;
     });
-    const current = headings.map(h => h.id).find(id => visible.has(id));
-    links.forEach((link, id) => {
-      if (id === current) link.setAttribute('aria-current', 'location');
+    const doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) current = headings.length - 1;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-  }, { rootMargin: '-15% 0px -70% 0px' });
-  headings.forEach(h => observer.observe(h.parentElement));
+  }
+  const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  update();
 })();

@@ -194,33 +194,109 @@ try:
         pg.wait_for_function("getComputedStyle(document.querySelector('.hero-map-image')).clipPath.startsWith('inset(0px')", timeout=5000)
         expect(pg.locator(".hero-map-image")).to_be_visible()
         ctx.close()
-        # Case-study navigation: built from the headings, sticky on wide screens, collapsible on small ones.
+        # Contents navigation: every qualifying page, every section, correct highlight.
         case_page = "projects/multan-thermal-sharpening.html"
-        for label, vp in [("desktop", desktop_vp), ("mobile", mobile_vp)]:
-            ctx, pg = fresh(vp)
-            pg.goto(base + case_page, wait_until="load")
-            toc = pg.locator(".page-toc")
-            expect(toc).to_be_visible()
-            links = pg.locator(".page-toc a")
-            assert links.count() >= 5, f"Too few contents links at {label}"
-            assert pg.evaluate("[...document.querySelectorAll('.page-toc a')].every(a => document.getElementById(a.hash.slice(1)))"), "Contents link without a target heading"
-            if label == "mobile":
-                assert not pg.evaluate("document.querySelector('.page-toc details').open"), "Contents should start collapsed on small screens"
-                pg.locator(".page-toc summary").click()
-                expect(links.first).to_be_visible()
-            else:
-                assert pg.evaluate("document.querySelector('.page-toc details').open"), "Contents should be open on wide screens"
-                pg.evaluate("window.scrollTo(0, 2500)")
-                pg.wait_for_timeout(200)
-                expect(toc).to_be_in_viewport()
-            links.nth(2).click()
-            pg.wait_for_timeout(300)
-            header_bottom = pg.evaluate("document.querySelector('.site-header').getBoundingClientRect().bottom")
-            target_top = pg.evaluate("document.getElementById(document.querySelectorAll('.page-toc a')[2].hash.slice(1)).getBoundingClientRect().top")
-            assert target_top >= header_bottom - 1, f"Contents target hidden under the header at {label}"
-            if label == "desktop":
-                pg.wait_for_function("document.querySelectorAll('.page-toc a[aria-current]').length === 1", timeout=5000)
-            ctx.close()
+        ctx, pg = fresh(desktop_vp)
+        qualifying = []
+        for path in [p_ for p_ in paths if p_ != "404.html"]:
+            pg.goto(base + path, wait_until="load")
+            headings = pg.evaluate("document.querySelectorAll('main.case-main > section > h2').length")
+            lists = pg.locator(".page-toc").count()
+            assert (lists == 1) == (headings >= 5), f"Contents list mismatch on {path}: {headings} headings, {lists} lists"
+            if headings >= 5:
+                qualifying.append(path)
+        assert "profile.html" in qualifying and case_page in qualifying and len(qualifying) >= 7, f"Unexpected qualifying pages: {qualifying}"
+        for path in qualifying:
+            pg.goto(base + path, wait_until="load")
+            ids = pg.evaluate("[...document.querySelectorAll('.page-toc a')].map(a => a.hash.slice(1))")
+            assert len(ids) == len(set(ids)) >= 5, f"Contents ids on {path}: {ids}"
+            for index, section_id in enumerate(ids):
+                # Direct navigation to the section URL, as a reader following a shared link would.
+                pg.goto(base + path + "#" + section_id, wait_until="load")
+                pg.wait_for_timeout(120)
+                geometry = pg.evaluate("""(id) => {
+                    const doc = document.documentElement;
+                    const h = document.getElementById(id);
+                    const pad = parseFloat(getComputedStyle(doc).scrollPaddingTop) || 90;
+                    return {top: h.getBoundingClientRect().top, absTop: h.getBoundingClientRect().top + scrollY, maxScroll: doc.scrollHeight - innerHeight, pad,
+                            headerBottom: document.querySelector('.site-header').getBoundingClientRect().bottom};
+                }""", section_id)
+                assert geometry["top"] >= geometry["headerBottom"] - 1, f"{path}#{section_id} is hidden under the header: {geometry}"
+                reachable = geometry["absTop"] - geometry["pad"] < geometry["maxScroll"] - 2
+                expected = index if reachable else len(ids) - 1
+                pg.wait_for_function("(i) => document.querySelectorAll('.page-toc a')[i].getAttribute('aria-current') === 'location'", arg=expected, timeout=5000)
+                assert pg.locator(".page-toc a[aria-current]").count() == 1, f"More than one current link on {path}#{section_id}"
+        # Scrolling through a section highlights that section.
+        pg.goto(base + case_page, wait_until="load")
+        ids = pg.evaluate("[...document.querySelectorAll('.page-toc a')].map(a => a.hash.slice(1))")
+        for index in (1, 3):
+            pg.evaluate("(id) => window.scrollTo(0, document.getElementById(id).getBoundingClientRect().top + scrollY + 160)", ids[index])
+            pg.wait_for_function("(i) => document.querySelectorAll('.page-toc a')[i].getAttribute('aria-current') === 'location'", arg=index, timeout=5000)
+        pg.evaluate("window.scrollTo(0, 0)")
+        pg.wait_for_function("document.querySelectorAll('.page-toc a[aria-current]').length === 0", timeout=5000)
+        # Desktop heading is inert: not focusable from the keyboard, and the list stays open.
+        assert pg.evaluate("document.querySelector('.page-toc summary').inert") is True
+        focused = set()
+        for _ in range(45):
+            pg.keyboard.press("Tab")
+            focused.add(pg.evaluate("document.activeElement.tagName + (document.activeElement.closest('.page-toc') ? ':toc' : '')"))
+        assert "SUMMARY:toc" not in focused and "A:toc" in focused, f"Keyboard focus in the contents list: {focused}"
+        assert pg.evaluate("document.querySelector('.page-toc details').open") is True
+        # The sidebar fits short windows and scrolls inside itself.
+        pg.set_viewport_size({"width": 1280, "height": 320})
+        pg.evaluate("window.scrollTo(0, 1200)")
+        pg.wait_for_timeout(150)
+        side = pg.evaluate("""() => { const t = document.querySelector('.page-toc'); const r = t.getBoundingClientRect();
+            return {bottom: r.bottom, top: r.top, scrolls: t.scrollHeight > t.clientHeight, overflow: getComputedStyle(t).overflowY}; }""")
+        assert side["bottom"] <= 321 and side["top"] >= 0 and side["scrolls"] and side["overflow"] == "auto", f"Sidebar does not fit a short window: {side}"
+        pg.evaluate("document.querySelector('.page-toc').scrollTop = 99999")
+        last_bottom = pg.evaluate("document.querySelector('.page-toc li:last-child a').getBoundingClientRect().bottom")
+        assert last_bottom <= 321, f"Last contents link unreachable in a short window: {last_bottom}"
+        # Resizing between layouts keeps the heading behaviour consistent.
+        pg.set_viewport_size({"width": 900, "height": 800})
+        pg.wait_for_timeout(150)
+        assert pg.evaluate("[document.querySelector('.page-toc details').open, document.querySelector('.page-toc summary').inert]") == [False, False]
+        pg.set_viewport_size({"width": 1280, "height": 900})
+        pg.wait_for_timeout(150)
+        assert pg.evaluate("[document.querySelector('.page-toc details').open, document.querySelector('.page-toc summary').inert]") == [True, True]
+        ctx.close()
+        # Small screens: collapsed by default, operable from keyboard and pointer.
+        ctx, pg = fresh(mobile_vp)
+        pg.goto(base + case_page, wait_until="load")
+        assert pg.evaluate("[document.querySelector('.page-toc details').open, document.querySelector('.page-toc summary').inert]") == [False, False]
+        pg.locator(".page-toc summary").focus()
+        pg.keyboard.press("Enter")
+        assert pg.evaluate("document.querySelector('.page-toc details').open") is True, "Keyboard cannot open the contents list"
+        pg.keyboard.press("Enter")
+        assert pg.evaluate("document.querySelector('.page-toc details').open") is False, "Keyboard cannot close the contents list"
+        pg.locator(".page-toc summary").click()
+        pg.locator(".page-toc a").nth(2).click()
+        pg.wait_for_timeout(250)
+        header_bottom = pg.evaluate("document.querySelector('.site-header').getBoundingClientRect().bottom")
+        assert pg.evaluate("document.getElementById(document.querySelectorAll('.page-toc a')[2].hash.slice(1)).getBoundingClientRect().top") >= header_bottom - 1
+        ctx.close()
+        # Print layout on an A4 text column (210 mm less two 15 mm margins = about 680 px).
+        ctx, pg = fresh({"width": 680, "height": 960})
+        for path in (case_page, "profile.html", "materials.html"):
+            pg.goto(base + path, wait_until="load")
+            if path == "materials.html":
+                expect(pg.locator("#library-status")).to_contain_text("5 studies", timeout=8000)
+            pg.emulate_media(media="print")
+            report = pg.evaluate("""() => {
+                const w = document.documentElement.clientWidth;
+                const wide = [...document.querySelectorAll('main *')].filter(el => el.getBoundingClientRect().right > w + 1)
+                    .slice(0, 4).map(el => el.tagName.toLowerCase() + '.' + el.className + ' ' + Math.round(el.getBoundingClientRect().right));
+                return {scroll: document.documentElement.scrollWidth, width: w, wide};
+            }""")
+            assert report["scroll"] <= report["width"] + 1 and not report["wide"], f"Content wider than an A4 text column in print on {path}: {report}"
+            # Browsers print without background colours by default: bar charts must keep their fill.
+            if path == case_page:
+                assert pg.evaluate("getComputedStyle(document.querySelector('.bar-fill')).printColorAdjust") == "exact", "Result bars would disappear when printed without backgrounds"
+            for selector in (".library-controls",) if path == "materials.html" else ():
+                assert pg.evaluate(f"getComputedStyle(document.querySelector('{selector}')).display") == "none", f"{selector} should not print"
+            pdf = pg.pdf(format="A4", prefer_css_page_size=True, print_background=False)
+            assert pdf[:5] == b"%PDF-" and 1 <= pdf.count(b"/Type /Page\n") + pdf.count(b"/Type /Page ") + pdf.count(b"/Type/Page") < 40, f"PDF export failed for {path}"
+        ctx.close()
         ctx, pg = fresh(desktop_vp)
         pg.goto(base + "heat-atlas.html", wait_until="load")
         assert pg.locator(".page-toc").count() == 0, "Short interactive pages should not get a contents list"
