@@ -133,6 +133,15 @@ for font in ("dm-sans-latin-400-normal", "dm-sans-latin-500-normal", "dm-sans-la
     require((ROOT / "assets/fonts" / (font + ".woff2")).is_file(), f"Missing self-hosted font: {font}")
 require("fonts.googleapis.com" not in (ROOT / "style.css").read_text(encoding="utf-8"), "Stylesheet should not load fonts from a third party")
 
+# Labels use sentence case without index numerals; internal link text has no trailing arrow.
+import re as _re
+for path, page in pages.items():
+    text = path.read_text(encoding="utf-8")
+    for label in _re.findall(r'<p class="eyebrow"[^>]*>([^<]*)</p>', text):
+        require(not (label == label.upper() and any(ch.isalpha() for ch in label)), f"{path.name}: all-caps label '{label}'")
+        require(not _re.match(r"\d\d / ", label), f"{path.name}: index numeral in label '{label}'")
+    require(not _re.search(r"<a\b[^>]*>[^<]*? \u2192</a>", text), f"{path.name}: trailing arrow in link text")
+
 # Focused WCAG 2.x text-contrast checks, not a whole-site accessibility audit.
 import re
 css = (ROOT / "style.css").read_text(encoding="utf-8")

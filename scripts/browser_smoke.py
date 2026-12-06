@@ -194,6 +194,41 @@ try:
         pg.wait_for_function("getComputedStyle(document.querySelector('.hero-map-image')).clipPath.startsWith('inset(0px')", timeout=5000)
         expect(pg.locator(".hero-map-image")).to_be_visible()
         ctx.close()
+        # Case-study navigation: built from the headings, sticky on wide screens, collapsible on small ones.
+        case_page = "projects/multan-thermal-sharpening.html"
+        for label, vp in [("desktop", desktop_vp), ("mobile", mobile_vp)]:
+            ctx, pg = fresh(vp)
+            pg.goto(base + case_page, wait_until="load")
+            toc = pg.locator(".page-toc")
+            expect(toc).to_be_visible()
+            links = pg.locator(".page-toc a")
+            assert links.count() >= 5, f"Too few contents links at {label}"
+            assert pg.evaluate("[...document.querySelectorAll('.page-toc a')].every(a => document.getElementById(a.hash.slice(1)))"), "Contents link without a target heading"
+            if label == "mobile":
+                assert not pg.evaluate("document.querySelector('.page-toc details').open"), "Contents should start collapsed on small screens"
+                pg.locator(".page-toc summary").click()
+                expect(links.first).to_be_visible()
+            else:
+                assert pg.evaluate("document.querySelector('.page-toc details').open"), "Contents should be open on wide screens"
+                pg.evaluate("window.scrollTo(0, 2500)")
+                pg.wait_for_timeout(200)
+                expect(toc).to_be_in_viewport()
+            links.nth(2).click()
+            pg.wait_for_timeout(300)
+            header_bottom = pg.evaluate("document.querySelector('.site-header').getBoundingClientRect().bottom")
+            target_top = pg.evaluate("document.getElementById(document.querySelectorAll('.page-toc a')[2].hash.slice(1)).getBoundingClientRect().top")
+            assert target_top >= header_bottom - 1, f"Contents target hidden under the header at {label}"
+            if label == "desktop":
+                pg.wait_for_function("document.querySelectorAll('.page-toc a[aria-current]').length === 1", timeout=5000)
+            ctx.close()
+        ctx, pg = fresh(desktop_vp)
+        pg.goto(base + "heat-atlas.html", wait_until="load")
+        assert pg.locator(".page-toc").count() == 0, "Short interactive pages should not get a contents list"
+        pg.goto(base + case_page, wait_until="load")
+        pg.emulate_media(media="print")
+        for selector in (".site-header", ".page-toc", ".site-footer"):
+            assert pg.evaluate(f"getComputedStyle(document.querySelector('{selector}')).display") == "none", f"{selector} should be hidden when printing"
+        ctx.close()
         browser.close()
     assert not errors, f"Uncaught browser errors: {errors}"
     print("Chromium desktop/mobile smoke tests passed.")

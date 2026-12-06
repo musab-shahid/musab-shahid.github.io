@@ -66,3 +66,9 @@ The annotated GitHub tag `v1.0.0` resolves to `52a7bf74959b518b4abc80508b9efcfb5
 - **Motion.** The only automatic animation is a single reveal of the hero map on load, disabled under `prefers-reduced-motion`. Hover transitions answer user actions only.
 
 The smoke suite also guards the sticky header and homepage motion: the skip link must be visible and unobscured on desktop and mobile, navigation anchors must land below the sticky header, the open mobile menu must fit and scroll within short landscape screens (667 x 375 and 568 x 320), the method tags must stay plain text with a single capability-matrix link, and the hero reveal and smooth scrolling must be off under `prefers-reduced-motion`.
+
+## Inner pages
+
+Case studies, the profile, the library, the atlas and the lab share the homepage system. Section labels (`.eyebrow`) are sentence case with no index numerals, and `scripts/check_site.py` fails on all-caps labels, numeral prefixes or a trailing arrow in link text. Scientific arrows in running text (for example 270 → 90 m) are content and must stay.
+
+Case studies with five or more sections get an "On this page" list built in the browser by `script.js` from the section headings (missing heading IDs are generated). It is a sticky column from 75 rem wide and a collapsed block below that; pages with fewer sections, such as the atlas and lab, get none. Without JavaScript the pages read normally. A print stylesheet hides navigation and shows external link addresses, so a case study or the profile prints cleanly.

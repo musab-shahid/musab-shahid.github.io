@@ -60,3 +60,61 @@ fitNavigation();
     if (el) observer.observe(el);
   });
 })();
+
+/* Case studies: build an "On this page" list from the section headings. */
+(function () {
+  const main = document.querySelector('main.case-main');
+  if (!main) return;
+  const headings = [...main.querySelectorAll(':scope > section > h2')];
+  if (headings.length < 5) return;
+  const used = new Set([...document.querySelectorAll('[id]')].map(el => el.id));
+  headings.forEach(h => {
+    if (h.id) return;
+    const base = h.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+    let id = base;
+    let n = 2;
+    while (used.has(id)) id = base + '-' + n++;
+    h.id = id;
+    used.add(id);
+  });
+  const nav = document.createElement('nav');
+  nav.className = 'page-toc';
+  nav.setAttribute('aria-label', 'On this page');
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = 'On this page';
+  const list = document.createElement('ol');
+  headings.forEach(h => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = '#' + h.id;
+    link.textContent = h.textContent.trim();
+    item.appendChild(link);
+    list.appendChild(item);
+  });
+  details.append(summary, list);
+  nav.appendChild(details);
+  main.insertBefore(nav, headings[0].closest('section'));
+  main.classList.add('has-toc');
+
+  const wide = window.matchMedia('(min-width: 75rem)');
+  const syncOpen = () => { details.open = wide.matches; };
+  syncOpen();
+  wide.addEventListener('change', syncOpen);
+
+  if (!('IntersectionObserver' in window)) return;
+  const links = new Map(headings.map((h, i) => [h.id, list.children[i].firstChild]));
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const id = entry.target.querySelector(':scope > h2').id;
+      if (entry.isIntersecting) visible.add(id); else visible.delete(id);
+    });
+    const current = headings.map(h => h.id).find(id => visible.has(id));
+    links.forEach((link, id) => {
+      if (id === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  headings.forEach(h => observer.observe(h.parentElement));
+})();
