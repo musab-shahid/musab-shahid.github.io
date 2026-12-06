@@ -519,3 +519,56 @@ a:hover{color:var(--teal-text)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* 7. Inner pages ------------------------------------------------------------- */
+.eyebrow{margin:0 0 .75rem;font-size:.9rem;font-weight:500;letter-spacing:0;color:var(--muted)}
+.profile-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;margin:1.25rem 0}
+.profile-actions .button{min-height:48px;align-items:center;gap:0;padding:0 1.35rem;font-weight:600}
+.profile-actions .text-link{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem}
+
+/* On this page: sticky column on wide screens, collapsible block on small ones. */
+.page-toc{display:block;gap:0;margin:0 0 2rem;border:1px solid var(--line);background:var(--surface);font-size:1rem}
+.page-toc summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 1rem;font-size:.9375rem;font-weight:600;cursor:pointer;list-style:none}
+.page-toc summary::-webkit-details-marker{display:none}
+.page-toc summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-25%) rotate(45deg);transition:transform .2s}
+.page-toc details[open] summary::after{transform:translateY(25%) rotate(-135deg)}
+/* Case-study action rows: one button followed by text links. */
+.case-main p:has(> a.button){display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem}
+.page-toc ol{margin:0;padding:.25rem 1rem 1rem 2.25rem;font-size:.9375rem}
+.page-toc li{margin:0}
+.page-toc a{display:block;padding:.3rem 0;text-decoration:none;line-height:1.35}
+.page-toc a:hover{text-decoration:underline;text-underline-offset:.3rem}
+.page-toc a[aria-current]{font-weight:600;color:var(--teal-text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3rem}
+@media (min-width:75rem){
+  .case-main.has-toc{display:grid;grid-template-columns:minmax(0,1fr) 15rem;column-gap:3.5rem;max-width:1280px}
+  .case-main.has-toc>*{grid-column:1}
+  .case-main.has-toc>.page-toc{grid-column:2;grid-row:1 / span 60;align-self:start;position:sticky;top:5.5rem;margin:0;background:none;border:0;border-left:2px solid var(--line);max-height:calc(100vh - 7rem);max-height:calc(100dvh - 7rem);overflow-y:auto;overscroll-behavior:contain}
+  .page-toc summary{padding:0 0 0 1rem;cursor:default}
+  .page-toc summary::after{display:none}
+  .page-toc ol{padding-left:2.1rem}
+  .page-toc a{font-size:.875rem}
+}
+
+/* Print: A4 pages with margins, tables that fit the text column, figures kept whole,
+   chart fills preserved, and external link addresses shown. */
+@page{size:A4;margin:16mm 15mm}
+@media print{
+  .site-header,.site-footer,.skip-link,.menu-toggle,.page-toc,.case-next,.breadcrumbs,.profile-actions,.hero-skills-link,.library-controls,#library-status{display:none!important}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.5}
+  .case-main,.case-main.has-toc{display:block;max-width:none;margin:0;padding:0}
+  a{color:inherit;text-decoration:none}
+  .case-main a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em;overflow-wrap:anywhere}
+  .case-main p:has(> a.button){display:block}
+  .table-scroll{overflow:visible;border:0}
+  .materials-table,.capability-matrix{min-width:0;width:100%;font-size:8.5pt}
+  .materials-table th,.materials-table td{padding:4px 6px}
+  .materials-table a{white-space:normal;overflow-wrap:anywhere}
+  .materials-table thead{display:table-header-group}
+  tr,figure,.case-figure,.result-panel,.metric-grid>div,.status-note,.library-card,.library-resources a,.workflow li{break-inside:avoid}
+  h1,h2,h3,caption{break-after:avoid;color:#000}
+  p:has(+ .table-scroll),p:has(+ .library-resources){break-after:avoid}
+  .table-scroll{break-before:avoid}
+  .bar-fill,.bar-track,.legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .case-figure img{max-width:100%;max-height:none}
+  .button{border:1px solid #000;background:none;color:#000}
+}

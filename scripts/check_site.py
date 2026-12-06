@@ -133,6 +133,43 @@ for font in ("dm-sans-latin-400-normal", "dm-sans-latin-500-normal", "dm-sans-la
     require((ROOT / "assets/fonts" / (font + ".woff2")).is_file(), f"Missing self-hosted font: {font}")
 require("fonts.googleapis.com" not in (ROOT / "style.css").read_text(encoding="utf-8"), "Stylesheet should not load fonts from a third party")
 
+# Labels use sentence case without index numerals; internal link text has no trailing arrow.
+import re as _re
+for path, page in pages.items():
+    text = path.read_text(encoding="utf-8")
+    for label in _re.findall(r'<p class="eyebrow"[^>]*>([^<]*)</p>', text):
+        require(not (label == label.upper() and any(ch.isalpha() for ch in label)), f"{path.name}: all-caps label '{label}'")
+        require(not _re.match(r"\d\d / ", label), f"{path.name}: index numeral in label '{label}'")
+    require(not _re.search(r"<a\b[^>]*>[^<]*? \u2192</a>", text), f"{path.name}: trailing arrow in link text")
+
+# Case studies with a contents list keep permanent section IDs in the HTML, not only in script.
+class SectionHeadings(HTMLParser):
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.case_main, self.headings = [], False, []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "main" and "case-main" in (a.get("class") or "").split():
+            self.case_main = True
+        if tag == "h2" and self.case_main and self.stack[-2:] == ["main", "section"]:
+            self.headings.append(a.get("id"))
+        if tag not in self.VOID:
+            self.stack.append(tag)
+    def handle_endtag(self, tag):
+        if tag in self.stack:
+            while self.stack and self.stack.pop() != tag:
+                pass
+contents_pages = 0
+for path in sorted(ROOT.rglob("*.html")):
+    parser = SectionHeadings()
+    parser.feed(path.read_text(encoding="utf-8"))
+    if len(parser.headings) >= 5:
+        contents_pages += 1
+        missing = parser.headings.count(None)
+        require(missing == 0, f"{path.relative_to(ROOT)}: {missing} contents heading(s) without a permanent id")
+require(contents_pages >= 7, f"Expected at least seven pages with a contents list, found {contents_pages}")
+
 # Focused WCAG 2.x text-contrast checks, not a whole-site accessibility audit.
 import re
 css = (ROOT / "style.css").read_text(encoding="utf-8")
